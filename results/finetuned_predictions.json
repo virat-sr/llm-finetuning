@@ -1,0 +1,802 @@
+[
+  {
+    "ticket": "I need to check your reimbursement policy , help me",
+    "expected_category": "REFUND",
+    "response": "Certainly, I'd be happy to assist you in checking our reimbursement policy. To provide you with accurate information, could you please specify whether you are referring to the general policy or a specific product or service? This will enable me to guide you more effectively and ensure that you have all the necessary details regarding reimbursements.",
+    "latency": 11.766231775283813,
+    "tokens": 64,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "assistance purchasing a few of your item",
+    "expected_category": "ORDER",
+    "response": "Certainly! I'd be more than happy to assist you in purchasing a few of our items. To get started, could you please let me know which specific items you are interested in? Once I have that information, I can guide you through the process and ensure a smooth and enjoyable shopping experience.",
+    "latency": 14.530177116394043,
+    "tokens": 60,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I can't pay for purchase {{Order Number}}",
+    "expected_category": "ORDER",
+    "response": "I've got that you're facing difficulties in making the payment for your purchase with the order number {{Order Number}}. I'm here to assist you in resolving this issue and ensuring a smooth transaction process. To better understand the problem, could you please provide more details about what's preventing you from making the payment? Your insights will help us find an appropriate solution tailored specifically to your situation. Thank you for bringing this to our attention, and we appreciate your patience as we work towards resolving this matter.",
+    "latency": 19.810506105422974,
+    "tokens": 101,
+    "predicted_category": "PAYMENT"
+  },
+  {
+    "ticket": "i cannot find anything about the withdrawal fees",
+    "expected_category": "CANCEL",
+    "response": "I'm attuned to the idea that you're having difficulty locating information about the withdrawal fees. Let me assist you with that. To find details on the withdrawal fees, you can refer to your account agreement or contact our customer service team who will be able to provide you with the necessary information. They are available {{Customer Support Hours}} at {{Customer Support Phone Number}} or through the Live Chat on our website at {{Website URL}}. Please let me know if there's anything else I can help you with.",
+    "latency": 22.538728713989258,
+    "tokens": 104,
+    "predicted_category": "ACCOUNT"
+  },
+  {
+    "ticket": "can uhelp me to see when my product is gonna arrive",
+    "expected_category": "DELIVERY",
+    "response": "Sure! To check the estimated arrival date of your product, you can log in to your account on our website and go to the \"Order History\" section. There, you should be able to find all the details about your order, including the expected delivery date. If you have any specific order number or tracking information, please provide it here, and I'll assist you further.",
+    "latency": 11.152218341827393,
+    "tokens": 77,
+    "predicted_category": "ACCOUNT"
+  },
+  {
+    "ticket": "how to unsubscribe from your newsletter?",
+    "expected_category": "SUBSCRIPTION",
+    "response": "To unsubscribe from our newsletter, you can simply click on the \"Unsubscribe\" link at the bottom of any newsletter email you receive from us. This will take you to a page where you can confirm your subscription and opt-out. If you have any trouble finding the unsubscribe link or if you encounter any issues during the process, please don't hesitate to let me know, and I'll be more than happy to assist you further.",
+    "latency": 12.908765316009521,
+    "tokens": 87,
+    "predicted_category": "SUBSCRIPTION"
+  },
+  {
+    "ticket": "I want to demand compensations of money",
+    "expected_category": "REFUND",
+    "response": "I'm attuned to the notion that you would like to demand compensations of money, and I'm here to assist you with that. To initiate the process, it would be best if you could provide me with more details about the situation and the amount of compensation you are seeking. This will help us understand your case better and guide you towards the appropriate steps to take. Rest assured, we will work together to ensure a satisfactory resolution for you.",
+    "latency": 13.42476224899292,
+    "tokens": 91,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "need help requesting rebates",
+    "expected_category": "REFUND",
+    "response": "Certainly! I'm here to provide you with the assistance you need in requesting rebates. To get started, could you please provide me with more details about the product or service for which you are seeking a rebate? This will enable me to guide you through the process and ensure that you have all the necessary information. Thank you for your cooperation, and I look forward to assisting you further!",
+    "latency": 10.882360458374023,
+    "tokens": 79,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "i dont know how to inform of sign-up problems",
+    "expected_category": "ACCOUNT",
+    "response": "To inform us about any sign-up problems you're facing, you can easily do so by visiting our customer support page on our website. There, you'll find a dedicated section where you can submit a detailed description of the issue you encountered during the sign-up process. Our team is available 24/7 to assist you and ensure that your concerns are addressed promptly. Rest assured, we value your feedback and will take appropriate action to resolve any issues you may have encountered. Thank you for bringing this to our attention, and we appreciate your cooperation in helping us improve our services.",
+    "latency": 18.558849573135376,
+    "tokens": 117,
+    "predicted_category": "FEEDBACK"
+  },
+  {
+    "ticket": "I would like to check the current status of my compensation",
+    "expected_category": "REFUND",
+    "response": "Certainly, I'd be happy to assist you in checking the current status of your compensation. To do so, could you please provide me with the necessary details such as your name and the date when you submitted the compensation request? This will help me locate the relevant information and provide you with an accurate update. Thank you for your cooperation in this matter.",
+    "latency": 11.479067325592041,
+    "tokens": 71,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "i do not know how i could casncel order {{Order Number}}",
+    "expected_category": "ORDER",
+    "response": "To cancel your order with the order number {{Order Number}}, you can follow these steps:\n\n1. Log in to your account on our website.\n2. Navigate to the 'Orders' or 'My Orders' section.\n3. Locate the specific order with the number {{Order Number}}.\n4. Click on the 'Cancel Order' button next to that order.\n5. Confirm the cancellation by following any additional prompts or instructions.\n\nIf you encounter any difficulties or have further questions, please don't hesitate to let me know. I'm here to assist you every step of the way.\"",
+    "latency": 17.32722520828247,
+    "tokens": 118,
+    "predicted_category": "CANCEL"
+  },
+  {
+    "ticket": "i try to talk to a perrson",
+    "expected_category": "CONTACT",
+    "response": "Unquestionably! I'm here to assist you in speaking with a live person who can address your concerns directly. To ensure that you receive the most accurate assistance, could you please provide me with some more details about what you need help with? This will allow us to connect you with the right representative who is best equipped to assist you. Your feedback and preferences are highly valued, and we appreciate your patience as we work towards resolving your query.",
+    "latency": 13.25494933128357,
+    "tokens": 90,
+    "predicted_category": "FEEDBACK"
+  },
+  {
+    "ticket": "i want help to notify of registration problems",
+    "expected_category": "ACCOUNT",
+    "response": "Certainly! To notify us about any registration problems you're facing, I recommend reaching out to our customer support team through our website or by calling our dedicated helpline. They will be able to assist you in resolving the issue and provide you with the necessary guidance. Rest assured, we value your feedback and are committed to ensuring a smooth registration process for all our users. Thank you for bringing this to our attention, and we look forward to assisting you further.",
+    "latency": 13.441089391708374,
+    "tokens": 92,
+    "predicted_category": "FEEDBACK"
+  },
+  {
+    "ticket": "I need help to sign up to your company newsletter",
+    "expected_category": "SUBSCRIPTION",
+    "response": "Certainly! I'd be more than happy to assist you in signing up for our company newsletter. To get started, could you please provide me with your email address? Once I have that, I'll ensure you receive all the latest updates and exclusive offers directly in your inbox. Thank you for choosing to stay connected with us through our newsletter!",
+    "latency": 10.578847885131836,
+    "tokens": 69,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "want assistance to make a consumer claim against ur business",
+    "expected_category": "FEEDBACK",
+    "response": "Certainly, I'm here to provide the assistance you need in making a consumer claim against our business. To begin, could you please provide me with more details about the issue or incident that led to your claim? This will help us understand the situation better and guide you through the appropriate steps for filing a consumer claim. Your satisfaction is of utmost importance to us, and we are committed to resolving any issues you may have encountered.",
+    "latency": 11.440483570098877,
+    "tokens": 86,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "creating new {{Account Category}} account for daughter",
+    "expected_category": "ACCOUNT",
+    "response": "That's wonderful that you want to create a new {{Account Category}} account for your daughter! I'm here to assist you with every step of the process. To get started, could you please provide me with your daughter's full name, email address, and a preferred username? Once we have these details, we can proceed with creating her account and guide you through any additional requirements or preferences she may have. Rest assured, we prioritize the security and privacy of our users' information, so you can trust that her data will be handled securely.",
+    "latency": 15.06089997291565,
+    "tokens": 110,
+    "predicted_category": "ACCOUNT"
+  },
+  {
+    "ticket": "i expect an rebate of {{Currency Symbol}}{{Refund Amount}}",
+    "expected_category": "REFUND",
+    "response": "Indeed, I'm aware that you are expecting a rebate of ${{Refund Amount}} and I'm here to assist you with that. To ensure a smooth process, could you please provide me with some additional details such as your customer account number or any relevant order information? This will help us locate your rebate request more efficiently and provide you with an update on its status. Thank you for your cooperation in this matter.",
+    "latency": 11.534197568893433,
+    "tokens": 85,
+    "predicted_category": "REFUND"
+  },
+  {
+    "ticket": "I have to check the payment methods",
+    "expected_category": "PAYMENT",
+    "response": "Sure! I'd be happy to assist you in checking our available payment methods. To do so, you can visit our website and navigate to the \"Payment\" or \"Checkout\" section. There, you will find a comprehensive list of all the payment options we offer, including credit/debit cards, PayPal, bank transfers, <PERSON>, and Google Wallet. If you have any specific questions about any of these methods or need assistance with a particular payment option, please let me know, and I'll be glad to help.",
+    "latency": 16.387675046920776,
+    "tokens": 106,
+    "predicted_category": "PAYMENT"
+  },
+  {
+    "ticket": "i need <PERSON> checking ur allowed payment methods",
+    "expected_category": "PAYMENT",
+    "response": "Sure! I'd be happy to assist you in checking our allowed payment methods. Here's a comprehensive list of the payment options we offer:\n\n1. Credit/Debit Card: We accept major cards like Visa, <LOCATION>, and American Express.\n2. PayPal: A secure and widely used online payment platform.\n3. Bank Transfer: You can make direct payments from your bank account.\n4. Apple Pay: An easy and convenient way for Apple users to make payments.\n5. Google Wallet: Google's payment system for fast and seamless transactions.\n\nThese are the primary payment methods we currently offer, but please keep in mind that availability may vary depending on your location or specific circumstances. If you have any questions about a particular method or need assistance with a transaction, feel free to let me know. I'm here to help!\"",
+    "latency": 29.78000020980835,
+    "tokens": 167,
+    "predicted_category": "PAYMENT"
+  },
+  {
+    "ticket": "I have to locate order {{Order Number}}, could I get some help?",
+    "expected_category": "ORDER",
+    "response": "Certainly, I'd be happy to assist you in locating your order with the order number {{Order Number}}. To provide you with accurate information, could you please confirm if this is the correct order number or if there's any additional details you can provide about the purchase? This will help us ensure that we find the right information for you.",
+    "latency": 10.662943124771118,
+    "tokens": 69,
+    "predicted_category": "ORDER"
+  },
+  {
+    "ticket": "I want help to report issues with online payment",
+    "expected_category": "PAYMENT",
+    "response": "Certainly, I'm here to provide the assistance you need in reporting any issues you're facing with your online payment. To get started, could you please provide more details about the specific problem you're encountering? This will enable us to better understand the issue and offer you the most appropriate solution. Your feedback is valuable to us, and we appreciate your patience as we work towards resolving this matter for you.",
+    "latency": 12.332490921020508,
+    "tokens": 81,
+    "predicted_category": "PAYMENT"
+  },
+  {
+    "ticket": "assistance to check in whih cases can I ask for refunds",
+    "expected_category": "REFUND",
+    "response": "Certainly! To assist you in determining the cases in which you can request a refund, let me provide you with some general information. Typically, you may be eligible for a refund if:\n\n1. The product or service you purchased is defective or does not meet your expectations.\n2. There is a significant discrepancy between the description provided and the actual product or service received.\n3. You have been charged multiple times for the same item or service.\n4. You have been subjected to unauthorized charges or fraudulent activities.\n5. The service provider fails to deliver the promised services within the agreed-upon timeframe.\n\nHowever, it's important to note that refund policies can vary depending on the specific vendor or service provider you are dealing with. Therefore, I recommend reviewing their terms and conditions or contacting their customer support directly for detailed information regarding their refund policy.\n\nIf you have a specific order or concern in mind, please provide me with the necessary details such as the order number or any relevant information, and I will be happy to assist you further.\n\nIs there anything else I can help you with today?",
+    "latency": 31.77428650856018,
+    "tokens": 217,
+    "predicted_category": "REFUND"
+  },
+  {
+    "ticket": "I want to check what delivery methods are available",
+    "expected_category": "DELIVERY",
+    "response": "Sure! Let's delve into the world of our delivery methods and explore what options are available to you:\n\n1. Standard Shipping: This is our most popular option, typically taking {{Date Range}} business days for delivery.\n2. Expedited Shipping: If you're in a hurry, this option ensures your package arrives within {{Date Range}} business days.\n3. Overnight Shipping: For those urgent needs, we offer next-day delivery.\n4. In-Store Pickup: If you prefer to collect your items personally, our store locations are ready to assist you.\n\nEach of these options has its own advantages, so feel free to choose the one that best suits your requirements. If you have any specific preferences or questions about our delivery methods, please let me know. I'm here to help!\"",
+    "latency": 23.256720781326294,
+    "tokens": 159,
+    "predicted_category": "DELIVERY"
+  },
+  {
+    "ticket": "help seeing in what cases can i request to be reimbursed",
+    "expected_category": "REFUND",
+    "response": "Certainly! I'd be happy to assist you in understanding the different situations in which you may be eligible for a reimbursement. Here are some common scenarios:\n\n1. **Product/Service Defect:** If you receive a product or service that is defective or doesn't meet your expectations, you can typically request a reimbursement.\n2. **Cancellation within Grace Period:** If you change your mind about a purchase and decide to cancel it within the specified grace period, you should be able to request a reimbursement.\n3. **Unauthorized Charges:** If you notice any charges on your account that you didn't authorize or recognize, we will investigate the matter promptly and assist you in getting a reimbursement if necessary.\n4. **Non-Delivery of Goods/Services:** If you have not received the goods or services you paid for within the expected timeframe, you can request a reimbursement.\n5. **Duplicate Charges:** If you are charged multiple times for the same item or service, please let us know so that we can rectify the situation and provide a reimbursement if applicable.\n\nPlease keep in mind that specific policies may vary depending on the vendor or service provider. It's always a good idea to review their terms and conditions or contact them directly for detailed information regarding their reimbursement policy.\n\nIf you have any specific concerns or need assistance with a particular order, please provide me with the necessary details such as the order number, and I'll be glad to help you further.\n\nIs there anything else I can assist you with today?",
+    "latency": 43.80615830421448,
+    "tokens": 299,
+    "predicted_category": "CANCEL"
+  },
+  {
+    "ticket": "assistance taking a quick look at the bill #00108",
+    "expected_category": "INVOICE",
+    "response": "Sure! I'd be happy to assist you in taking a quick look at your bill with the number #{{Bill Number}}. To do so, could you please provide me with your account information or any other relevant details that can help me locate the specific bill for you? Once I have that information, I'll be able to guide you through the process of accessing and reviewing it.",
+    "latency": 13.417197942733765,
+    "tokens": 78,
+    "predicted_category": "ACCOUNT"
+  },
+  {
+    "ticket": "correct information on Freemiumaccount",
+    "expected_category": "ACCOUNT",
+    "response": "Certainly! To correct the information on your {{Account Type}} account, you can log in to your account on our website and navigate to the \"Account Settings\" section. From there, you should be able to make the necessary changes to your account details. If you encounter any difficulties or have specific questions about the process, please don't hesitate to let me know, and I'll be more than happy to assist you further.",
+    "latency": 12.237194776535034,
+    "tokens": 86,
+    "predicted_category": "ACCOUNT"
+  },
+  {
+    "ticket": "help me to check if there is anything new on the restitution",
+    "expected_category": "REFUND",
+    "response": "Sure! Let's delve into the possibility of any updates or developments regarding your restitution. I'll be more than happy to assist you in checking for any new information or progress on your case. Please allow me a moment to gather the necessary details and provide you with an update. Thank you for your patience and cooperation throughout this process.",
+    "latency": 9.977208375930786,
+    "tokens": 67,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I need assistance trackng purchase {{Order Number}}",
+    "expected_category": "ORDER",
+    "response": "Sure! To track your purchase with the order number {{Order Number}}, you can visit our website and go to the 'Order Tracking' section. There, you will find real-time updates on the status of your purchase. If you have any other questions or need further assistance, feel free to let me know!",
+    "latency": 9.203973293304443,
+    "tokens": 63,
+    "predicted_category": "ORDER"
+  },
+  {
+    "ticket": "how do i demand refunds of my money",
+    "expected_category": "REFUND",
+    "response": "To demand a refund of your money, I recommend following these steps:\n\n1. Review the refund policy: Start by examining the refund policy provided by the company or service provider you purchased from. This will give you an idea of the situations in which you may be eligible for a refund.\n\n2. Collect necessary documents: Gather all the relevant documentation related to your purchase, such as receipts, invoices, or order numbers. These documents will serve as proof of your purchase and help support your request for a refund.\n\n3. Contact customer service: Reach out to the customer service department of the company or service provider you purchased from. Explain your situation clearly and provide all the necessary details, including the reason for your request and any supporting documentation you have.\n\n4. Request a refund: Be polite and professional when requesting a refund. Clearly state your intention to receive a refund and express your willingness to resolve the issue amicably.\n\n5. Follow up: After submitting your request, it's important to follow up with the customer service representative or department. This will ensure that your request is properly addressed and that you receive a timely response.\n\nRemember, every company has its own refund policy, so it's essential to review their specific guidelines before initiating a refund request. If you encounter any difficulties or have further questions, don't hesitate to reach out to our customer support team. We are here to assist you throughout the refund process and ensure your satisfaction.\"",
+    "latency": 42.567187547683716,
+    "tokens": 287,
+    "predicted_category": "REFUND"
+  },
+  {
+    "ticket": "is it possible to inform of payment issues?",
+    "expected_category": "PAYMENT",
+    "response": "Certainly! It is absolutely possible to inform us about any payment issues you may be experiencing. To do so, you can reach out to our customer support team through our website or by calling our dedicated helpline. They will be more than happy to assist you and guide you through the process of reporting your payment problems. Your feedback is valuable to us, and we appreciate you taking the time to inform us about any issues you encounter with your payments.",
+    "latency": 12.585356950759888,
+    "tokens": 90,
+    "predicted_category": "PAYMENT"
+  },
+  {
+    "ticket": "I need assistance to leave an opinion for your services",
+    "expected_category": "FEEDBACK",
+    "response": "Certainly! I'd be more than happy to assist you in leaving an opinion for our services. To do so, you can visit our website and navigate to the \"Customer Reviews\" or \"Feedback\" section. There, you'll find a form where you can share your thoughts and experiences with us. Your feedback is highly valued and helps us improve our services for you and other customers like you. Thank you for taking the time to provide your opinion!",
+    "latency": 12.495532274246216,
+    "tokens": 91,
+    "predicted_category": "FEEDBACK"
+  },
+  {
+    "ticket": "how do I acquire several of your item?",
+    "expected_category": "ORDER",
+    "response": "To acquire several of our items, you have a few options. You can visit our website and browse through our product catalog to find the specific items you're interested in. Once you've selected the items you want, you can add them to your cart and proceed with the checkout process. Alternatively, you can reach out to our customer support team via phone or live chat, and they will be more than happy to assist you in acquiring the items you need. Remember, we are here to help and make sure you have a seamless shopping experience.",
+    "latency": 15.378875732421875,
+    "tokens": 109,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I do not know what I have to do to remove a damn {{Account Type}} account",
+    "expected_category": "ACCOUNT",
+    "response": "To remove your {{Account Type}} account, you can follow these simple steps:\n1. Log in to your account on our website.\n2. Navigate to the account settings or profile section.\n3. Look for an option labeled \"Delete\" or \"Close Account\".\n4. Click on that option and confirm the deletion request.\nPlease note that once you remove your {{Account Type}} account, all the data associated with it will be permanently deleted and cannot be recovered. If you have any important information stored in your account, please make sure to back it up before proceeding with the removal process.",
+    "latency": 18.284621000289917,
+    "tokens": 119,
+    "predicted_category": "ACCOUNT"
+  },
+  {
+    "ticket": "can I see how soon can I expect the fucking item?",
+    "expected_category": "DELIVERY",
+    "response": "Indeed, I would be happy to assist you in determining the estimated arrival time of your item. To provide you with accurate information, could you please provide me with the {{Order Number}} or any other relevant details associated with your purchase? Once I have that information, I will be able to give you a precise estimate of when you can expect your item to arrive. Thank you for your cooperation and patience in this matter.",
+    "latency": 12.041810035705566,
+    "tokens": 85,
+    "predicted_category": "ORDER"
+  },
+  {
+    "ticket": "I need assistance to locate my invoices from {{Person Name}}",
+    "expected_category": "INVOICE",
+    "response": "Sure! To locate your invoices from {{Salutation}} {{Client Last Name}}, you can log in to your account on our website and navigate to the \"Billing\" or \"Invoices\" section. There, you should be able to find a list of all your invoices, including those from {{Person Name}}. If you're having trouble locating them, please let me know and I'll be happy to assist you further.",
+    "latency": 11.923614978790283,
+    "tokens": 86,
+    "predicted_category": "INVOICE"
+  },
+  {
+    "ticket": "I do not know how I can acquire some articles",
+    "expected_category": "ORDER",
+    "response": "To acquire some articles, you have a few options. You can visit our website and browse through the catalog to find the specific articles you're interested in. Alternatively, you can reach out to our customer service team via phone or live chat, and they will be more than happy to assist you with acquiring the articles you need. They can provide you with detailed information about each article, its features, and pricing, so you can make an informed decision. If you prefer, you can also opt for online ordering through our website, where you can select the articles you want and have them delivered directly to your doorstep. No matter which option you choose, we're here to help you every step of the way. Let me know if there's anything specific you need assistance with or if you have any other questions.",
+    "latency": 25.36937713623047,
+    "tokens": 162,
+    "predicted_category": "ORDER"
+  },
+  {
+    "ticket": "I don't know what I need to do to get invoice #37777",
+    "expected_category": "INVOICE",
+    "response": "To assist you with getting your invoice with the number #{{Invoice Number}}, let's go through the necessary steps together. First, could you please provide me with your account details or any other relevant information that can help us locate the invoice? Once we have this information, I'll be able to guide you on how to access and download it.",
+    "latency": 10.195671081542969,
+    "tokens": 70,
+    "predicted_category": "INVOICE"
+  },
+  {
+    "ticket": "how do i check the eta of purchase {{Order Number}}",
+    "expected_category": "ORDER",
+    "response": "To check the estimated time of arrival (ETA) for your purchase with the order number {{Order Number}}, you can visit the '{{Order Status}}' section on our website. There, you will find all the relevant details regarding the status and ETA of your purchase. If you have any further questions or need assistance, feel free to let me know. I'm here to help!",
+    "latency": 11.3419828414917,
+    "tokens": 77,
+    "predicted_category": "ORDER"
+  },
+  {
+    "ticket": "create {{Account Category}} account",
+    "expected_category": "ACCOUNT",
+    "response": "Sure! I'd be happy to assist you in creating a {{Account Category}} account. To get started, could you please provide me with your full name, email address, and a preferred username? Once I have these details, I'll guide you through the process step by step, ensuring that you have all the necessary information at each stage. Your security is of utmost importance to us, so rest assured that your personal data will be handled with the highest level of privacy and protection.",
+    "latency": 13.296048402786255,
+    "tokens": 98,
+    "predicted_category": "ACCOUNT"
+  },
+  {
+    "ticket": "i cant edit my shippin address",
+    "expected_category": "SHIPPING",
+    "response": "I've got that you're having trouble editing your shipping address, and I'm here to assist you with that. To help you resolve this issue, could you please provide me with more details about the specific problem you're facing? Are you encountering any error messages or difficulties when trying to make changes to your address? The more information you can give me, the better equipped I'll be to guide you towards a solution.",
+    "latency": 11.94835090637207,
+    "tokens": 85,
+    "predicted_category": "SHIPPING"
+  },
+  {
+    "ticket": "I hav got to sign up to your newsletter, I need help",
+    "expected_category": "SUBSCRIPTION",
+    "response": "Certainly! I'd be happy to assist you with signing up for our newsletter. To get started, could you please provide me with your email address? Once I have that, I'll ensure you receive all the latest updates and exclusive offers directly in your inbox. Thank you for choosing to stay connected with us through our newsletter!",
+    "latency": 10.189728260040283,
+    "tokens": 66,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "can I track the reimbursement?",
+    "expected_category": "REFUND",
+    "response": "Certainly, I can assist you with tracking your reimbursement. To do so, could you please provide me with the {{Reimbursement ID}} or any other relevant information that would help locate your reimbursement in our system? Once I have this information, I'll be able to guide you on how to track it.",
+    "latency": 11.116366386413574,
+    "tokens": 63,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "is it possible top order several items?",
+    "expected_category": "ORDER",
+    "response": "Indeed! It is absolutely possible to order multiple items from us. You can simply add the desired quantities of each item to your cart and proceed with the checkout process. Our website provides a convenient interface for managing your order, so you can easily select and purchase as many items as you need. If you have any specific questions or concerns about ordering multiple items, feel free to let me know, and I'll be happy to assist you further.",
+    "latency": 14.403092622756958,
+    "tokens": 89,
+    "predicted_category": "ORDER"
+  },
+  {
+    "ticket": "I don't want to chat with a bot, transfer to me someone",
+    "expected_category": "CONTACT",
+    "response": "Sure! I completely understand that you prefer to speak with a live agent rather than a bot, and I'm here to assist you with that. Let me quickly transfer you to one of our dedicated human agents who will be able to provide you with the personalized assistance you need. Please hold on for just a moment while I connect you.",
+    "latency": 10.451914310455322,
+    "tokens": 68,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "can I place an order from {{<LOCATION>}}?",
+    "expected_category": "DELIVERY",
+    "response": "Sure! You can definitely place an order from {{Delivery City}}. Our website allows you to browse through our products and select the items you wish to purchase. Once you've made your selection, simply proceed to the checkout process, providing all the necessary information such as your shipping address and payment details. After that, your order will be processed and shipped to your desired location, including {{Delivery City}}. If you have any specific questions or need assistance with placing an order, feel free to let me know. I'm here to help!",
+    "latency": 17.678614139556885,
+    "tokens": 109,
+    "predicted_category": "ORDER"
+  },
+  {
+    "ticket": "I cannot cancel the corporate newsletter subscrition",
+    "expected_category": "SUBSCRIPTION",
+    "response": "I've got that you're experiencing difficulties in canceling your corporate newsletter subscription, and I'm here to assist you with that. To proceed with the cancellation, could you please provide me with the email address or any other relevant details associated with your subscription? Once I have this information, I'll be able to guide you through the process and ensure that your request is fulfilled promptly. Thank you for bringing this to our attention, and I appreciate your patience as we work towards resolving this matter for you.",
+    "latency": 16.251403331756592,
+    "tokens": 101,
+    "predicted_category": "CANCEL"
+  },
+  {
+    "ticket": "I can't change to the damn gold account",
+    "expected_category": "ACCOUNT",
+    "response": "I'm attuned to the idea that you're having difficulty switching to the gold account, and I apologize for any frustration this may have caused you. To assist you further, could you please provide more details about what specific steps you are encountering difficulties with? This will enable me to offer you personalized guidance and ensure a smooth transition to the gold account. Your satisfaction is our top priority, and we're here to support you every step of the way.",
+    "latency": 14.649929523468018,
+    "tokens": 91,
+    "predicted_category": "ACCOUNT"
+  },
+  {
+    "ticket": "I do not know what to do to speak to customer support",
+    "expected_category": "CONTACT",
+    "response": "Sure! I'd be happy to assist you in speaking to our customer support team. To get started, could you please provide me with some more details about the specific issue or question you need assistance with? This will help us ensure that we connect you to the right person who can best address your concerns. Thank you for your cooperation and patience as we work towards resolving your query.",
+    "latency": 13.81266188621521,
+    "tokens": 77,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "how do i cancel the subscription to ur company newsletter",
+    "expected_category": "SUBSCRIPTION",
+    "response": "To cancel your subscription to our company newsletter, you can simply go to the \"Subscriptions\" section on our website and locate the newsletter subscription. There, you should find an option to unsubscribe or manage your preferences. Click on that option and follow the instructions provided to complete the cancellation process. If you encounter any difficulties or have further questions, please don't hesitate to let me know, and I'll be more than happy to assist you.",
+    "latency": 15.127846240997314,
+    "tokens": 89,
+    "predicted_category": "CANCEL"
+  },
+  {
+    "ticket": "I want to see the status of order {{Order Number}}",
+    "expected_category": "ORDER",
+    "response": "Certainly! To check the status of your order with the number {{Order Number}}, you can visit our website and go to the 'Order Status' section. There, you will find all the details regarding the current status of your order. If you have any other questions or need further assistance, feel free to let me know! I'm here to help!",
+    "latency": 12.946157932281494,
+    "tokens": 72,
+    "predicted_category": "ORDER"
+  },
+  {
+    "ticket": "I cannot afford purchase {{Order Number}}",
+    "expected_category": "ORDER",
+    "response": "I'm attuned to the notion that you are facing financial difficulties in affording your purchase with order number {{Order Number}}, and I want to assist you in finding a solution. To better understand your situation, could you please provide more details on what specifically is making it challenging for you to afford this purchase? This will enable us to explore potential alternatives or options that may be available to you. Your satisfaction is important to us, and we are here to support you every step of the way.",
+    "latency": 15.881123304367065,
+    "tokens": 100,
+    "predicted_category": "ORDER"
+  },
+  {
+    "ticket": "I have got to see in which cases can I ask for refunds",
+    "expected_category": "REFUND",
+    "response": "Sure! I'd be happy to provide you with information on the cases in which you can request a refund. Here are some common scenarios:\n\n1. **Product/Service Defect:** If the product or service you received is defective or doesn't meet your expectations, you may be eligible for a refund.\n2. **Cancellation within Grace Period:** If you change your mind about a purchase and decide to cancel it within the specified grace period, you should be able to request a refund.\n3. **Unauthorized Charges:** If you notice any unauthorized charges on your account or credit card statement, please let us know so we can investigate and assist you with a refund if necessary.\n4. **Event Cancellation:** If you purchased tickets for an event that gets canceled and is not rescheduled, you would typically be entitled to a refund.\n5. **Duplicate Charges:** If you accidentally pay multiple times for the same item or service, please inform us so we can rectify the situation and process a refund if applicable.\n\nPlease keep in mind that refund policies may vary depending on the vendor or service provider. It's always a good idea to review their terms and conditions or contact them directly for specific details regarding their refund policy.\n\nIf you have any specific concerns about a particular purchase or need assistance with a refund request, please provide me with the necessary details such as the order number or any relevant information, and I'll be glad to assist you further.\n\nIs there anything else I can help you with today?",
+    "latency": 40.724945306777954,
+    "tokens": 300,
+    "predicted_category": "REFUND"
+  },
+  {
+    "ticket": "I want help seeing your payment methods",
+    "expected_category": "PAYMENT",
+    "response": "Sure! I'd be happy to assist you in exploring our available payment methods. Here's a list of the different options we offer:\n\n1. Credit/Debit Card: You can securely make payments using major credit or debit cards like Visa, <LOCATION>, and American Express.\n2. PayPal: A widely recognized and trusted online payment platform that provides a convenient way to make transactions.\n3. Bank Transfer: This method allows you to transfer funds directly from your bank account to ours.\n4. Apple Pay: If you're an Apple user, you can use this feature to make quick and easy payments.\n5. Google Wallet: Google's payment system offers a seamless checkout experience for Android users.\n\nThese are just a few examples of our payment methods. If you have any specific questions or need further assistance with any of these options, please let me know. I'm here to help!\"",
+    "latency": 25.58141326904297,
+    "tokens": 178,
+    "predicted_category": "PAYMENT"
+  },
+  {
+    "ticket": "I have  got to see the termination charges",
+    "expected_category": "CANCEL",
+    "response": "Sure, I can assist you with checking the termination charges. To do so, could you please provide me with your account details or any relevant information that will help me locate the necessary information? Once I have this information, I'll be able to guide you through the process and ensure you have all the details you need.",
+    "latency": 11.851290702819824,
+    "tokens": 65,
+    "predicted_category": "ACCOUNT"
+  },
+  {
+    "ticket": "I don't know how I can write an opinion for a service",
+    "expected_category": "FEEDBACK",
+    "response": "To write an opinion for a service, you can simply visit the company's website and look for a section dedicated to customer reviews or feedback. There, you will find a form where you can provide your opinion about the service you received. Alternatively, you can reach out to the customer support team directly and they will be more than happy to assist you in writing your opinion. Remember, your opinion matters to the company and helps them improve their services. So, take the time to share your thoughts and experiences with them.",
+    "latency": 17.67718815803528,
+    "tokens": 104,
+    "predicted_category": "FEEDBACK"
+  },
+  {
+    "ticket": "I want to set up my secondary shipping address",
+    "expected_category": "SHIPPING",
+    "response": "Sure! I'd be happy to assist you in setting up your secondary shipping address. To do so, please follow these steps:\n\n1. Log in to your account on our website.\n2. Navigate to the 'My Account' or 'Profile' section.\n3. Look for the 'Shipping Addresses' or similar option.\n4. Click on it and select the 'Add New Address' or 'Edit Shipping Addresses' button.\n5. Fill in the required details of your secondary shipping address, such as name, street address, city, state, and postal code.\n6. Once you've entered all the necessary information, make sure to save the changes.\n\nIf you encounter any difficulties during this process or have any questions, please don't hesitate to let me know. I'm here to help!\"",
+    "latency": 26.874603271484375,
+    "tokens": 161,
+    "predicted_category": "SHIPPING"
+  },
+  {
+    "ticket": "open {{Account Type}} account",
+    "expected_category": "ACCOUNT",
+    "response": "To open a {{Account Type}} account, you can visit our website and navigate to the account creation page. There, you will find all the necessary information and steps to follow in order to create your account. If you encounter any difficulties or have specific questions during the process, our customer support team is available to assist you. They can be reached through our website's live chat feature or by calling our dedicated helpline. We are here to ensure a smooth and hassle-free experience for you as you embark on your journey with us.",
+    "latency": 15.243383646011353,
+    "tokens": 107,
+    "predicted_category": "ACCOUNT"
+  },
+  {
+    "ticket": "problem with canceling order {{Order Number}}",
+    "expected_category": "ORDER",
+    "response": "Sure, I'm here to assist you with canceling your order with the order number {{Order Number}}. To proceed with the cancellation, please follow these steps:\n\n1. Log in to your account on our website.\n2. Navigate to the \"Orders\" or \"My Orders\" section.\n3. Locate the specific order with the number {{Order Number}}.\n4. Click on the \"Cancel\" button next to the order details.\n5. Confirm the cancellation request by following any additional prompts or instructions.\n\nIf you encounter any difficulties during this process or have further questions, please don't hesitate to let me know. I'm here to ensure a smooth cancellation experience for you.",
+    "latency": 18.95705556869507,
+    "tokens": 137,
+    "predicted_category": "CANCEL"
+  },
+  {
+    "ticket": "I need assistance recovering my account access key",
+    "expected_category": "ACCOUNT",
+    "response": "Certainly, I'm here to provide the guidance and support you need to recover your account access key. Let's go through the process step by step:\n\n1. The first thing you'll need to do is visit our \"{{Account Recovery Page}}\" on our website.\n2. Once you're there, you'll find a form specifically designed for recovering your account access key.\n3. Fill out the required information in the form accurately and completely.\n4. After submitting the form, keep an eye on your inbox for a confirmation email containing detailed instructions on how to proceed with the recovery process.\n5. If you don't receive the confirmation email within a reasonable time frame, please don't hesitate to reach out to our customer support team at {{Customer Support Phone Number}} or through the Live Chat feature on our website.\n\nRemember, we're here to assist you every step of the way and ensure that your account access key is securely recovered.",
+    "latency": 25.34683108329773,
+    "tokens": 186,
+    "predicted_category": "ACCOUNT"
+  },
+  {
+    "ticket": "my secondary delivery address isnt valid help me",
+    "expected_category": "SHIPPING",
+    "response": "Certainly, I can assist you with updating your secondary delivery address to ensure its validity. To do so, please provide me with the correct details of your secondary delivery address, such as the street name, city, state, and postal code. Once you've provided this information, I'll make sure to update it for you promptly.",
+    "latency": 10.27670168876648,
+    "tokens": 67,
+    "predicted_category": "DELIVERY"
+  },
+  {
+    "ticket": "I need to set a secondary delivery address up, help me",
+    "expected_category": "SHIPPING",
+    "response": "Certainly, I'd be happy to assist you in setting up a secondary delivery address. To get started, please provide me with the necessary details such as the recipient's name, street address, city, state, and postal code. Once I have this information, I will guide you through the process step by step, ensuring that everything is accurate and complete.",
+    "latency": 10.505742311477661,
+    "tokens": 72,
+    "predicted_category": "DELIVERY"
+  },
+  {
+    "ticket": "I have a question about a password recovery",
+    "expected_category": "ACCOUNT",
+    "response": "Sure! I'd be happy to assist you with any questions you have regarding password recovery. Could you please specify what kind of information or assistance you are looking for? Whether it's understanding the process, remembering your username, or anything else, I'm here to help and provide you with the guidance you need.",
+    "latency": 9.04228401184082,
+    "tokens": 63,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "want <PERSON> to speak with a live agent",
+    "expected_category": "CONTACT",
+    "response": "Indeed! I completely understand that you would like to speak with a live agent and receive personalized assistance. To connect you with one of our knowledgeable representatives, could you please provide me with more details about the specific issue or question you have? This will enable us to better assist you and ensure that your concerns are addressed promptly and effectively. Thank you for your cooperation, and rest assured, we are here to help!",
+    "latency": 12.136178970336914,
+    "tokens": 83,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "how do i locate my bills from {{Person Name}}",
+    "expected_category": "INVOICE",
+    "response": "To locate your bills from {{Salutation}} {{Client Last Name}}, you can log in to your account on our website and navigate to the \"Billing\" or \"Account\" section. There, you should be able to find a list of all your bills, including those from {{Person Name}}. If you're having trouble finding them, please let me know and I'll be happy to assist you further.",
+    "latency": 11.919827461242676,
+    "tokens": 83,
+    "predicted_category": "ACCOUNT"
+  },
+  {
+    "ticket": "modifying info on gold accoumt",
+    "expected_category": "ACCOUNT",
+    "response": "How exciting it is to embark on the journey of modifying the information on your gold account!I'm here to provide you with the necessary guidance and support to ensure that your account details are accurately updated according to your preferences. Could you please let me know specifically which details you would like to modify? I'll be more than happy to assist you in making those changes.",
+    "latency": 10.276396751403809,
+    "tokens": 73,
+    "predicted_category": "ACCOUNT"
+  },
+  {
+    "ticket": "I do not need my damn {{Account Category}} account, help to close it",
+    "expected_category": "ACCOUNT",
+    "response": "Certainly, I can assist you with closing your {{Account Category}} account. To proceed with the closure process, could you please provide me with some additional information such as your account username or any other relevant details? This will help me locate your account and guide you through the necessary steps to close it. Your satisfaction is our top priority, and we're here to ensure a smooth experience for you.",
+    "latency": 11.616310834884644,
+    "tokens": 80,
+    "predicted_category": "ACCOUNT"
+  },
+  {
+    "ticket": "I want assistance to file a fucking claim",
+    "expected_category": "FEEDBACK",
+    "response": "Certainly, I'm here to provide the assistance you need in filing a claim. To get started, could you please provide me with some details about the nature of your claim? This will help us understand the situation better and ensure that we take appropriate action to resolve it for you. Thank you for reaching out, and I appreciate your cooperation in this matter.",
+    "latency": 13.200830698013306,
+    "tokens": 72,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I need to leave feedback about your company, how do I do it?",
+    "expected_category": "FEEDBACK",
+    "response": "To leave feedback about our company, you can visit our website and navigate to the \"Contact Us\" or \"Feedback\" section. There, you will find a form where you can provide your feedback and share your thoughts with us. Alternatively, you can also reach out to our customer support team through phone or email, and they will be more than happy to assist you in leaving your feedback. We truly value your input and appreciate the opportunity to hear from you.",
+    "latency": 15.04516053199768,
+    "tokens": 93,
+    "predicted_category": "FEEDBACK"
+  },
+  {
+    "ticket": "I am waiting for a restitution of {{Refund Amount}} dollars",
+    "expected_category": "REFUND",
+    "response": "I'm aware that you are eagerly awaiting a restitution of {{Currency Symbol}}{{Refund Amount}} and I'm here to assist you with that. Let me quickly check the status of your restitution and provide you with an update. While I do that, may I ask if you have any specific concerns or questions regarding the restitution process? Your insights will be valuable in ensuring a smooth resolution for you. Thank you for your patience and cooperation.",
+    "latency": 12.626598596572876,
+    "tokens": 88,
+    "predicted_category": "REFUND"
+  },
+  {
+    "ticket": "hopw to contact an agent?",
+    "expected_category": "CONTACT",
+    "response": "To contact an agent, you have a few options. You can reach out through our customer service hotline at {{Customer Support Phone Number}} or by sending an email to {{Customer Support Email}}. Additionally, you can also visit our website and find the live chat option there. Our agents are available during {{Customer Support Hours}} to assist you with any questions or concerns you may have. Please let me know if there's anything else I can help you with!",
+    "latency": 12.87130093574524,
+    "tokens": 93,
+    "predicted_category": "CONTACT"
+  },
+  {
+    "ticket": "I have got to leave a fucking opinion about a product",
+    "expected_category": "FEEDBACK",
+    "response": "Certainly! I'd be more than happy to assist you in leaving your opinion about our product. Your feedback is incredibly valuable to us as it helps us understand what we're doing well and where we can improve. Could you please provide me with some details about the product you would like to leave an opinion on? This will allow me to guide you through the process and ensure that your opinion is accurately recorded.",
+    "latency": 11.444783449172974,
+    "tokens": 82,
+    "predicted_category": "FEEDBACK"
+  },
+  {
+    "ticket": "how can I modify my user information?",
+    "expected_category": "ACCOUNT",
+    "response": "To modify your user information, you can log in to your account on our website or app and navigate to the \"Profile\" section. From there, you should be able to find options to edit your name, email address, contact number, or any other details that you would like to change. If you are unable to locate these options or encounter any difficulties during the process, please don't hesitate to reach out to our customer support team, who will be more than happy to assist you further.",
+    "latency": 14.25013780593872,
+    "tokens": 100,
+    "predicted_category": "ACCOUNT"
+  },
+  {
+    "ticket": "want assistance seeing ur money back guarantee",
+    "expected_category": "REFUND",
+    "response": "Certainly! I'd be happy to assist you in understanding our money back guarantee. Our goal is to ensure your satisfaction with our products or services, and we offer a money back guarantee in certain situations. To provide you with accurate information regarding the specific terms and conditions of our guarantee, could you please let me know which product or service you are referring to? This will allow me to provide you with the most relevant details.",
+    "latency": 11.898154973983765,
+    "tokens": 85,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "want help to file a claim against your organization",
+    "expected_category": "FEEDBACK",
+    "response": "Certainly, I'm here to provide the assistance you need in filing a claim against our organization. To get started, could you please provide me with some details about the incident or issue you would like to report? This will enable us to better understand the situation and initiate the appropriate steps for resolution. Your satisfaction is our top priority, and we are committed to addressing any concerns you may have.",
+    "latency": 11.834680795669556,
+    "tokens": 79,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I do not know how I can write a opinion about your services",
+    "expected_category": "FEEDBACK",
+    "response": "Sure! I'd be happy to guide you on how to write a review about our services. To start, you can visit our website and navigate to the \"Reviews\" or \"Customer Feedback\" section. There, you will find a form where you can enter your opinion and rating for our services. It's important to be honest and provide specific details about your experience so that other customers can benefit from your insights. Once you've completed the form, your review will be submitted and made available for others to read. If you have any further questions or need assistance with the review process, please let me know!",
+    "latency": 18.78582763671875,
+    "tokens": 123,
+    "predicted_category": "FEEDBACK"
+  },
+  {
+    "ticket": "need help to restore my user profile key",
+    "expected_category": "ACCOUNT",
+    "response": "Certainly, I'm here to assist you with restoring your user profile key. To begin the process, could you please provide me with some additional information? Specifically, I would need the email address associated with your user profile and any other relevant details that can help us locate and retrieve your profile key. Rest assured, we'll do everything we can to ensure a smooth and successful restoration process for you.",
+    "latency": 14.332157850265503,
+    "tokens": 80,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "help me notify of an sign-up error",
+    "expected_category": "ACCOUNT",
+    "response": "Certainly, I'd be happy to assist you in notifying us about the sign-up error you're experiencing. To provide you with the best possible support, could you please provide more details about the error you encountered during the sign-up process? This will enable us to investigate and resolve the issue promptly. Thank you for bringing this to our attention, and we appreciate your cooperation in helping us improve our services.",
+    "latency": 14.727689981460571,
+    "tokens": 81,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "need help checking the status of purechase {{Order Number}}",
+    "expected_category": "ORDER",
+    "response": "Certainly, I'd be happy to assist you with checking the status of your purchase with order number {{Order Number}}. To do so, please visit the '{{Order Status}}' section on our website. There, you will find real-time updates on the progress of your purchase. If you have any other questions or need further assistance, feel free to let me know. I'm here to help!",
+    "latency": 14.302323818206787,
+    "tokens": 81,
+    "predicted_category": "ORDER"
+  },
+  {
+    "ticket": "I paid {{Currency Symbol}}{{Refund Amount}} for a purchase, I try to get a reimbursement",
+    "expected_category": "REFUND",
+    "response": "I've got that you've made a purchase for ${{Refund Amount}} and are trying to obtain a reimbursement. To assist you with this, could you please provide me with some more details about your purchase? This will help us understand the situation better and guide you towards the appropriate steps to take for a reimbursement. Thank you for your cooperation in this matter.",
+    "latency": 11.432917356491089,
+    "tokens": 74,
+    "predicted_category": "REFUND"
+  },
+  {
+    "ticket": "open another {{Account Category}} account",
+    "expected_category": "ACCOUNT",
+    "response": "Sure! I'd be more than happy to assist you in opening another {{Account Category}} account. To get started, could you please provide me with your full name, email address, and a preferred username? Once I have these details, I'll guide you through the process step by step, ensuring that you have all the necessary information at each stage. Your security is of utmost importance to us, so rest assured that any personal information shared will be handled with the highest level of privacy and protection.",
+    "latency": 15.05750560760498,
+    "tokens": 101,
+    "predicted_category": "ACCOUNT"
+  },
+  {
+    "ticket": "creating {{Account Category}} account",
+    "expected_category": "ACCOUNT",
+    "response": "Sure! I'd be more than happy to assist you in creating a {{Account Category}} account. To get started, could you please provide me with your full name, email address, and a preferred username? Once I have these details, I'll guide you through the process step by step, ensuring that you feel informed and supported at every stage. Your security is of utmost importance to us, so rest assured that all your information will be handled with the highest level of privacy and care.",
+    "latency": 19.99053144454956,
+    "tokens": 99,
+    "predicted_category": "ACCOUNT"
+  },
+  {
+    "ticket": "help me check the eta of purchase {{Order Number}}",
+    "expected_category": "ORDER",
+    "response": "Certainly, I'd be happy to assist you with checking the estimated time of arrival (ETA) for your purchase with the order number {{Order Number}}. To provide you with accurate information, could you please confirm if you made the purchase on our website or through a mobile app? This will help me guide you in the right direction and ensure a smooth experience.",
+    "latency": 14.169637680053711,
+    "tokens": 73,
+    "predicted_category": "ORDER"
+  },
+  {
+    "ticket": "I do not know what I have to do to get my invoice #37777",
+    "expected_category": "INVOICE",
+    "response": "To find your invoice with the number #{{Invoice Number}}, you can log in to your account on our website and navigate to the \"Billing\" or \"Invoices\" section. There, you should be able to locate and view your invoice. If you're having trouble locating it, our customer support team is available to assist you further. They can provide guidance on how to access your invoice and any other questions you may have.",
+    "latency": 14.09504508972168,
+    "tokens": 87,
+    "predicted_category": "INVOICE"
+  },
+  {
+    "ticket": "I need assistance to chat with an operator",
+    "expected_category": "CONTACT",
+    "response": "Unquestionably! I'm here to provide you with the necessary guidance on how to chat with an operator. To initiate a conversation, you can usually find a \"Chat\" or \"Live Chat\" button on our website or mobile app. Clicking on that button will open up a chat window where you can start chatting with one of our dedicated operators. They are trained to assist you and provide the best possible support based on your needs. If you encounter any difficulties during the chat process, please don't hesitate to let me know, and I'll be more than happy to assist you further.",
+    "latency": 17.450252771377563,
+    "tokens": 120,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I want help to check how long reimbursements take",
+    "expected_category": "REFUND",
+    "response": "Sure! To provide you with accurate information about the timeline for reimbursements, could you please specify which payment method or service you are referring to? This way, I can give you a precise estimate based on our standard procedures. Thank you for your cooperation in this matter.",
+    "latency": 8.744609117507935,
+    "tokens": 55,
+    "predicted_category": "PAYMENT"
+  },
+  {
+    "ticket": "how do I obtain a rebate of money?",
+    "expected_category": "REFUND",
+    "response": "To obtain a rebate of money, you will need to follow a few specific steps. First, you should review the terms and conditions of any rebate program or promotion that you are eligible for. This information can usually be found on the company's website or in their promotional materials.\n\nOnce you have reviewed the terms and conditions, you will need to gather all the necessary documentation required for the rebate process. This may include proof of purchase, receipts, or any other relevant documents that demonstrate your eligibility for the rebate.\n\nAfter gathering the required documentation, you can then submit your rebate request to the appropriate department or through the company's online portal. Be sure to provide all the necessary details and follow any specific instructions provided in the terms and conditions.\n\nIt is important to note that each company may have different procedures and requirements for obtaining a rebate. Therefore, it is advisable to consult the company's customer support team or review their website for detailed information on how to obtain a rebate.\n\nRemember, the key to successfully obtaining a rebate is to ensure that you meet all the eligibility criteria and provide all the required documentation accurately and promptly. Good luck with your rebate request!\"",
+    "latency": 34.14195656776428,
+    "tokens": 229,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I do not know what I need to do to look for the bill #85632",
+    "expected_category": "INVOICE",
+    "response": "To assist you with looking for your bill with the number #{{Bill Number}}, let me guide you through the process. First, could you please provide me with your account information or any other relevant details that can help us locate the specific bill? Once we have this information, we will be able to assist you further and ensure that you find the necessary details regarding your bill.",
+    "latency": 11.420229434967041,
+    "tokens": 76,
+    "predicted_category": "ACCOUNT"
+  },
+  {
+    "ticket": "can ya help me opening a gold account for my daughter",
+    "expected_category": "ACCOUNT",
+    "response": "Certainly! I'd be more than happy to assist you in opening a gold account for your daughter. To get started, could you please provide me with her full name, date of birth, and a preferred username? Once I have these details, I'll guide you through the process step by step, ensuring that everything is accurate and tailored to her needs. Rest assured, we prioritize the security and privacy of our customers' information, so your daughter's account will be protected with utmost care.",
+    "latency": 15.040792465209961,
+    "tokens": 99,
+    "predicted_category": "ACCOUNT"
+  },
+  {
+    "ticket": "I want assistance to create a pro account",
+    "expected_category": "ACCOUNT",
+    "response": "Sure! I'd be happy to assist you in creating a pro account. To get started, could you please provide me with your full name, email address, and a preferred username? Once I have these details, I'll guide you through the process step by step, ensuring that you have all the necessary information at each stage. Your privacy is of utmost importance to us, so rest assured that your data will be handled securely and confidentially. Let's begin this exciting journey together!",
+    "latency": 14.855022192001343,
+    "tokens": 98,
+    "predicted_category": "ACCOUNT"
+  },
+  {
+    "ticket": "need help to receive ur company newsletter",
+    "expected_category": "SUBSCRIPTION",
+    "response": "Certainly! I'd be more than happy to assist you in receiving our company newsletter. To get started, could you please provide me with your email address? This way, we can ensure that you receive all the latest updates and information from our company directly in your inbox. Rest assured, we value your privacy and will handle your personal information with the utmost care. Thank you for choosing to stay connected with us through our newsletter!",
+    "latency": 13.257220983505249,
+    "tokens": 86,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I would like to obtain my money back",
+    "expected_category": "REFUND",
+    "response": "Certainly, I can assist you with obtaining your money back. To proceed with this request, could you please provide me with some more details about your purchase? Specifically, the order number or any other relevant information that will help us locate and process your refund. Once we have all the necessary information, we will be able to guide you through the refund process and ensure a smooth resolution. Thank you for bringing this to our attention, and I appreciate your patience as we work towards resolving this matter for you.",
+    "latency": 15.127170085906982,
+    "tokens": 101,
+    "predicted_category": "ORDER"
+  },
+  {
+    "ticket": "I don't know what to do to restore my PIN code",
+    "expected_category": "ACCOUNT",
+    "response": "To restore your PIN code, you can follow these steps:\n1. Log in to your account on our website or mobile app.\n2. Navigate to the \"Settings\" or \"Profile\" section.\n3. Look for an option labeled \"PIN Code\" or \"Security Settings\".\n4. Select the option and choose \"Reset PIN Code\".\n5. Follow any additional prompts or instructions provided by the system to complete the process.\n\nIf you encounter any difficulties during this process, please don't hesitate to reach out to our customer support team, who will be more than happy to assist you further. They can be contacted through our website's live chat feature or by calling our dedicated helpline number. We're here to ensure a smooth and secure restoration of your PIN code.",
+    "latency": 22.549057245254517,
+    "tokens": 154,
+    "predicted_category": "ACCOUNT"
+  },
+  {
+    "ticket": "need to retrioeve my pin",
+    "expected_category": "ACCOUNT",
+    "response": "Sure, I can assist you with retrieving your PIN. To do so, please follow these steps:\n\n1. Log in to your account on our website/app.\n2. Navigate to the \"Security\" or \"Settings\" section.\n3. Look for the option labeled \"Retrieve PIN\" or \"Forgot PIN\".\n4. Click on it and follow the instructions provided.\n\nIf you encounter any difficulties during this process, please don't hesitate to reach out to our customer support team at {{Customer Support Phone Number}} or through the Live Chat feature on our website at {{Website URL}}. They will be more than happy to guide you through the necessary steps and ensure that your PIN is successfully retrieved.",
+    "latency": 25.454637050628662,
+    "tokens": 139,
+    "predicted_category": "ACCOUNT"
+  },
+  {
+    "ticket": "i cant open a rpofile want help notifying of a signup error",
+    "expected_category": "ACCOUNT",
+    "response": "Certainly, I'm here to assist you with opening your profile and resolving any signup errors you may be facing. To get started, could you please provide me with more details about the specific issue you're encountering? This will enable us to better understand the problem and offer you the most suitable solution. Your feedback is invaluable, and together we'll work towards a successful profile opening experience.",
+    "latency": 14.995932340621948,
+    "tokens": 77,
+    "predicted_category": "FEEDBACK"
+  },
+  {
+    "ticket": "where do i report an error with sign-up",
+    "expected_category": "ACCOUNT",
+    "response": "To report an error with the sign-up process, you can visit our customer support page on our website. There, you will find a dedicated section where you can submit your feedback and describe the issue you encountered during the sign-up process. Our team is here to assist you and ensure that any errors are promptly addressed. Thank you for bringing this to our attention, and we appreciate your patience as we work towards resolving it.",
+    "latency": 14.428033113479614,
+    "tokens": 85,
+    "predicted_category": "FEEDBACK"
+  },
+  {
+    "ticket": "help me checking my bill from {{Person Name}}",
+    "expected_category": "INVOICE",
+    "response": "Sure! I'd be happy to assist you in checking your bill from {{Salutation}} {{Client Last Name}}. To do so, could you please provide me with the account number or any other relevant details associated with the bill? Once I have that information, I'll be able to guide you on how to access and view the bill.",
+    "latency": 10.20262885093689,
+    "tokens": 70,
+    "predicted_category": "ACCOUNT"
+  },
+  {
+    "ticket": "give me information about the removal of a {{Account Type}} account",
+    "expected_category": "ACCOUNT",
+    "response": "Certainly, I'd be happy to provide you with the information you need regarding the removal of your {{Account Type}} account. To initiate the process, you can log in to your account on our website and navigate to the account settings section. From there, you should find an option to manage or delete your account. If you encounter any difficulties during this process or have additional questions, please don't hesitate to let me know. I'm here to assist you every step of the way.",
+    "latency": 15.466920375823975,
+    "tokens": 98,
+    "predicted_category": "ACCOUNT"
+  },
+  {
+    "ticket": "i need assistance to inform of problems with payment",
+    "expected_category": "PAYMENT",
+    "response": "Certainly, I'm here to provide the assistance you need in informing us about any problems you're experiencing with your payment. To get started, could you please provide more details about the specific issues you're encountering? This will help us better understand the situation and offer you the most appropriate solutions. Your feedback is invaluable to us, and we appreciate you taking the time to let us know about these problems.",
+    "latency": 11.587605953216553,
+    "tokens": 81,
+    "predicted_category": "PAYMENT"
+  },
+  {
+    "ticket": "correct info on {{Account Category}} account",
+    "expected_category": "ACCOUNT",
+    "response": "Certainly! To correct the information on your {{Account Category}} account, you can log into your account on our website and navigate to the \"Account Settings\" or \"Profile\" section. There, you should be able to find options to edit your personal details such as name, address, or contact information. If you're unable to locate these settings or encounter any difficulties, please don't hesitate to reach out to our customer support team, who will be more than happy to assist you with the necessary corrections.",
+    "latency": 14.794646263122559,
+    "tokens": 102,
+    "predicted_category": "ACCOUNT"
+  },
+  {
+    "ticket": "I try to lodge a customer reclamation",
+    "expected_category": "FEEDBACK",
+    "response": "Certainly, I'm here to assist you in lodging a customer reclamation. To begin, could you please provide me with some details regarding your complaint? This will help us understand the situation better and take appropriate action. Your feedback is valuable to us, and we appreciate your willingness to share your experience.",
+    "latency": 9.49310302734375,
+    "tokens": 61,
+    "predicted_category": "FEEDBACK"
+  }
+]

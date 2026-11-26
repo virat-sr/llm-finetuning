@@ -1,0 +1,802 @@
+[
+  {
+    "ticket": "I need to check your reimbursement policy , help me",
+    "expected_category": "REFUND",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "assistance purchasing a few of your item",
+    "expected_category": "ORDER",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I can't pay for purchase {{Order Number}}",
+    "expected_category": "ORDER",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "i cannot find anything about the withdrawal fees",
+    "expected_category": "CANCEL",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "can uhelp me to see when my product is gonna arrive",
+    "expected_category": "DELIVERY",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "how to unsubscribe from your newsletter?",
+    "expected_category": "SUBSCRIPTION",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I want to demand compensations of money",
+    "expected_category": "REFUND",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "need help requesting rebates",
+    "expected_category": "REFUND",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "i dont know how to inform of sign-up problems",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I would like to check the current status of my compensation",
+    "expected_category": "REFUND",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "i do not know how i could casncel order {{Order Number}}",
+    "expected_category": "ORDER",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "i try to talk to a perrson",
+    "expected_category": "CONTACT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "i want help to notify of registration problems",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I need help to sign up to your company newsletter",
+    "expected_category": "SUBSCRIPTION",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "want assistance to make a consumer claim against ur business",
+    "expected_category": "FEEDBACK",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "creating new {{Account Category}} account for daughter",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "i expect an rebate of {{Currency Symbol}}{{Refund Amount}}",
+    "expected_category": "REFUND",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I have to check the payment methods",
+    "expected_category": "PAYMENT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "i need <PERSON> checking ur allowed payment methods",
+    "expected_category": "PAYMENT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I have to locate order {{Order Number}}, could I get some help?",
+    "expected_category": "ORDER",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I want help to report issues with online payment",
+    "expected_category": "PAYMENT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "assistance to check in whih cases can I ask for refunds",
+    "expected_category": "REFUND",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I want to check what delivery methods are available",
+    "expected_category": "DELIVERY",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "help seeing in what cases can i request to be reimbursed",
+    "expected_category": "REFUND",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "assistance taking a quick look at the bill #00108",
+    "expected_category": "INVOICE",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "correct information on Freemiumaccount",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "help me to check if there is anything new on the restitution",
+    "expected_category": "REFUND",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I need assistance trackng purchase {{Order Number}}",
+    "expected_category": "ORDER",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "how do i demand refunds of my money",
+    "expected_category": "REFUND",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "is it possible to inform of payment issues?",
+    "expected_category": "PAYMENT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I need assistance to leave an opinion for your services",
+    "expected_category": "FEEDBACK",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "how do I acquire several of your item?",
+    "expected_category": "ORDER",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I do not know what I have to do to remove a damn {{Account Type}} account",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "can I see how soon can I expect the fucking item?",
+    "expected_category": "DELIVERY",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I need assistance to locate my invoices from {{Person Name}}",
+    "expected_category": "INVOICE",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I do not know how I can acquire some articles",
+    "expected_category": "ORDER",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I don't know what I need to do to get invoice #37777",
+    "expected_category": "INVOICE",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "how do i check the eta of purchase {{Order Number}}",
+    "expected_category": "ORDER",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "create {{Account Category}} account",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "i cant edit my shippin address",
+    "expected_category": "SHIPPING",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I hav got to sign up to your newsletter, I need help",
+    "expected_category": "SUBSCRIPTION",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "can I track the reimbursement?",
+    "expected_category": "REFUND",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "is it possible top order several items?",
+    "expected_category": "ORDER",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I don't want to chat with a bot, transfer to me someone",
+    "expected_category": "CONTACT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "can I place an order from {{<LOCATION>}}?",
+    "expected_category": "DELIVERY",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I cannot cancel the corporate newsletter subscrition",
+    "expected_category": "SUBSCRIPTION",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I can't change to the damn gold account",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I do not know what to do to speak to customer support",
+    "expected_category": "CONTACT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "how do i cancel the subscription to ur company newsletter",
+    "expected_category": "SUBSCRIPTION",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I want to see the status of order {{Order Number}}",
+    "expected_category": "ORDER",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I cannot afford purchase {{Order Number}}",
+    "expected_category": "ORDER",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I have got to see in which cases can I ask for refunds",
+    "expected_category": "REFUND",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I want help seeing your payment methods",
+    "expected_category": "PAYMENT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I have  got to see the termination charges",
+    "expected_category": "CANCEL",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I don't know how I can write an opinion for a service",
+    "expected_category": "FEEDBACK",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I want to set up my secondary shipping address",
+    "expected_category": "SHIPPING",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "open {{Account Type}} account",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "problem with canceling order {{Order Number}}",
+    "expected_category": "ORDER",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I need assistance recovering my account access key",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "my secondary delivery address isnt valid help me",
+    "expected_category": "SHIPPING",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I need to set a secondary delivery address up, help me",
+    "expected_category": "SHIPPING",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I have a question about a password recovery",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "want <PERSON> to speak with a live agent",
+    "expected_category": "CONTACT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "how do i locate my bills from {{Person Name}}",
+    "expected_category": "INVOICE",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "modifying info on gold accoumt",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I do not need my damn {{Account Category}} account, help to close it",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I want assistance to file a fucking claim",
+    "expected_category": "FEEDBACK",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I need to leave feedback about your company, how do I do it?",
+    "expected_category": "FEEDBACK",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I am waiting for a restitution of {{Refund Amount}} dollars",
+    "expected_category": "REFUND",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "hopw to contact an agent?",
+    "expected_category": "CONTACT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I have got to leave a fucking opinion about a product",
+    "expected_category": "FEEDBACK",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "how can I modify my user information?",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "want assistance seeing ur money back guarantee",
+    "expected_category": "REFUND",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "want help to file a claim against your organization",
+    "expected_category": "FEEDBACK",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I do not know how I can write a opinion about your services",
+    "expected_category": "FEEDBACK",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "need help to restore my user profile key",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "help me notify of an sign-up error",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "need help checking the status of purechase {{Order Number}}",
+    "expected_category": "ORDER",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I paid {{Currency Symbol}}{{Refund Amount}} for a purchase, I try to get a reimbursement",
+    "expected_category": "REFUND",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "open another {{Account Category}} account",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "creating {{Account Category}} account",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "help me check the eta of purchase {{Order Number}}",
+    "expected_category": "ORDER",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I do not know what I have to do to get my invoice #37777",
+    "expected_category": "INVOICE",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I need assistance to chat with an operator",
+    "expected_category": "CONTACT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I want help to check how long reimbursements take",
+    "expected_category": "REFUND",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "how do I obtain a rebate of money?",
+    "expected_category": "REFUND",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I do not know what I need to do to look for the bill #85632",
+    "expected_category": "INVOICE",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "can ya help me opening a gold account for my daughter",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I want assistance to create a pro account",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "need help to receive ur company newsletter",
+    "expected_category": "SUBSCRIPTION",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I would like to obtain my money back",
+    "expected_category": "REFUND",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I don't know what to do to restore my PIN code",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "need to retrioeve my pin",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "i cant open a rpofile want help notifying of a signup error",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "where do i report an error with sign-up",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "help me checking my bill from {{Person Name}}",
+    "expected_category": "INVOICE",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "give me information about the removal of a {{Account Type}} account",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "i need assistance to inform of problems with payment",
+    "expected_category": "PAYMENT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "correct info on {{Account Category}} account",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I try to lodge a customer reclamation",
+    "expected_category": "FEEDBACK",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  }
+]

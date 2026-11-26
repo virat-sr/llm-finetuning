@@ -1,0 +1,8 @@
+{
+  "stage": "Serving",
+  "model": "customer-support (Q8_0, 3.06 GB)",
+  "runtime": "Ollama in Docker (CPU)",
+  "avg_latency_seconds": 20.72,
+  "tokens_per_second": 5.5,
+  "total_tokens": 565
+}

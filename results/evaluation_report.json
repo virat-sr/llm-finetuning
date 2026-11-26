@@ -1,0 +1,40 @@
+{
+  "stage": "Evaluation",
+  "sample_size": 100,
+  "baseline_model": "google/gemma-4-26b-a4b-it:free",
+  "finetuned_model": "customer-support (hadeis/customer-support-qwen25-3b-dpo, Q8_0)",
+  "baseline_scores": {
+    "accuracy": 0.0,
+    "hallucination_rate": 1.0,
+    "avg_latency_seconds": 0.0,
+    "avg_tokens_per_response": 0.0,
+    "correct": 0,
+    "total": 100
+  },
+  "finetuned_scores": {
+    "accuracy": 0.53,
+    "hallucination_rate": 0.23,
+    "avg_latency_seconds": 15.7,
+    "avg_tokens_per_response": 101.6,
+    "correct": 53,
+    "total": 100
+  },
+  "comparison": {
+    "Classification Accuracy": {
+      "Baseline": "0.0%",
+      "Fine-Tuned": "53.0%"
+    },
+    "Hallucination Rate": {
+      "Baseline": "100.0%",
+      "Fine-Tuned": "23.0%"
+    },
+    "Avg Latency (s)": {
+      "Baseline": "0.0",
+      "Fine-Tuned": "15.7"
+    },
+    "Avg Tokens/Response": {
+      "Baseline": "0",
+      "Fine-Tuned": "102"
+    }
+  }
+}

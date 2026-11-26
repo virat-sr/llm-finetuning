@@ -1,0 +1,10 @@
+models/*.gguf
+models/dpo-hf/
+tools/
+.venv*/
+__pycache__/
+*.pyc
+.env
+wandb/
+.DS_Store
+models/.cache/

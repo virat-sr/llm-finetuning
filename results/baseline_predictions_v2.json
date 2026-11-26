@@ -1,0 +1,162 @@
+[
+  {
+    "ticket": "I need to check your reimbursement policy , help me",
+    "expected_category": "REFUND",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "assistance purchasing a few of your item",
+    "expected_category": "ORDER",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I can't pay for purchase {{Order Number}}",
+    "expected_category": "ORDER",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "i cannot find anything about the withdrawal fees",
+    "expected_category": "CANCEL",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "can uhelp me to see when my product is gonna arrive",
+    "expected_category": "DELIVERY",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "how to unsubscribe from your newsletter?",
+    "expected_category": "SUBSCRIPTION",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I want to demand compensations of money",
+    "expected_category": "REFUND",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "need help requesting rebates",
+    "expected_category": "REFUND",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "i dont know how to inform of sign-up problems",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I would like to check the current status of my compensation",
+    "expected_category": "REFUND",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "i do not know how i could casncel order {{Order Number}}",
+    "expected_category": "ORDER",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "i try to talk to a perrson",
+    "expected_category": "CONTACT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "i want help to notify of registration problems",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I need help to sign up to your company newsletter",
+    "expected_category": "SUBSCRIPTION",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "want assistance to make a consumer claim against ur business",
+    "expected_category": "FEEDBACK",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "creating new {{Account Category}} account for daughter",
+    "expected_category": "ACCOUNT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "i expect an rebate of {{Currency Symbol}}{{Refund Amount}}",
+    "expected_category": "REFUND",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I have to check the payment methods",
+    "expected_category": "PAYMENT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "i need <PERSON> checking ur allowed payment methods",
+    "expected_category": "PAYMENT",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  },
+  {
+    "ticket": "I have to locate order {{Order Number}}, could I get some help?",
+    "expected_category": "ORDER",
+    "response": "",
+    "latency": 0,
+    "tokens": 0,
+    "predicted_category": "HALLUCINATED"
+  }
+]
