@@ -7,10 +7,20 @@
 #
 # Usage:
 #   chmod +x setup_mac.sh
-#   ./setup_mac.sh
+#   ./setup_mac.sh                   # v2 model (Q4_K_M) — after retraining on Kaggle
+#   MODEL_VERSION=v1 ./setup_mac.sh  # original v1 model (Q8_0)
 # =============================================================================
 
 set -e
+
+MODEL_VERSION="${MODEL_VERSION:-v2}"
+if [ "$MODEL_VERSION" = "v1" ]; then
+    GGUF_REPO="hadeis/customer-support-qwen25-3b-gguf"
+    GGUF_FILE="Qwen2.5-3B-Instruct.Q8_0.gguf"
+else
+    GGUF_REPO="hadeis/customer-support-qwen25-3b-gguf-v2"
+    GGUF_FILE="customer-support-3b-v2.Q4_K_M.gguf"
+fi
 
 echo "============================================"
 echo "  Fine-Tuning Pipeline — Mac Setup"
@@ -31,18 +41,28 @@ fi
 echo "✅ Virtual environment ready"
 echo ""
 
+# If the Q4_K_M export failed in Stage 4 (it did in v1), fall back to Q8_0
+if [ "$MODEL_VERSION" != "v1" ]; then
+    GGUF_FILE=$(python3 -c "
+from huggingface_hub import list_repo_files
+files = list_repo_files('$GGUF_REPO')
+q4, q8 = 'customer-support-3b-v2.Q4_K_M.gguf', 'customer-support-3b-v2.Q8_0.gguf'
+print(q4 if q4 in files else q8)
+") || { echo "❌ Can't read $GGUF_REPO — has the v2 model been trained and quantized on Kaggle yet? (Or run MODEL_VERSION=v1 ./setup_mac.sh)"; exit 1; }
+fi
+
 # ── Step 2: Download the GGUF model ──
-echo "📦 Step 2: Downloading quantized model from HuggingFace (3.06 GB)..."
+echo "📦 Step 2: Downloading $MODEL_VERSION model from HuggingFace ($GGUF_REPO/$GGUF_FILE)..."
 mkdir -p models
-if [ -f "models/Qwen2.5-3B-Instruct.Q8_0.gguf" ]; then
+if [ -f "models/$GGUF_FILE" ]; then
     echo "✅ GGUF already downloaded, skipping"
 else
     python3 -c "
 from huggingface_hub import hf_hub_download
 import os
 path = hf_hub_download(
-    repo_id='hadeis/customer-support-qwen25-3b-gguf',
-    filename='Qwen2.5-3B-Instruct.Q8_0.gguf',
+    repo_id='$GGUF_REPO',
+    filename='$GGUF_FILE',
     local_dir='models',
 )
 size_gb = os.path.getsize(path) / (1024**3)
@@ -76,20 +96,15 @@ echo ""
 echo "📦 Step 4: Creating model in Ollama..."
 if command -v ollama &> /dev/null; then
     # Native Ollama — use local path in Modelfile
-    cat > Modelfile.local << 'EOF'
-FROM ./models/Qwen2.5-3B-Instruct.Q8_0.gguf
-
-SYSTEM "You are a customer support agent. For each ticket, provide:
-1. Category (e.g., BILLING, ORDER, REFUND, ACCOUNT, DELIVERY, SUBSCRIPTION)
-2. A helpful, professional response.
-Be specific, actionable, and empathetic."
-
-PARAMETER temperature 0.7
-PARAMETER num_ctx 1024
-EOF
+    # Same system prompt as training (src/formatting.py), shared with the Docker Modelfile
+    sed "s|^FROM .*|FROM ./models/$GGUF_FILE|" Modelfile > Modelfile.local
     ollama create customer-support -f Modelfile.local
     echo "✅ Model created! Test it:"
     echo "   ollama run customer-support 'Ticket: I was charged twice'"
+
+    # Vanilla 3B baseline for Stage 6 (same base model, no fine-tuning)
+    echo "📦 Pulling baseline qwen2.5:3b for evaluation..."
+    ollama pull qwen2.5:3b
 elif command -v docker &> /dev/null; then
     echo "Start Docker first, then run:"
     echo "   docker compose up -d"
@@ -106,7 +121,7 @@ echo "============================================"
 echo ""
 echo "Files:"
 echo "  data/processed/   — Training data (train/val/test.jsonl)"
-echo "  models/           — Quantized GGUF model (3.06 GB)"
+echo "  models/           — Quantized GGUF model ($GGUF_FILE)"
 echo "  notebooks/        — Stage 2-6 scripts"
 echo "  src/              — Stage 1 data pipeline"
 echo "  results/          — Evaluation metrics"
@@ -116,6 +131,6 @@ echo "  curl http://localhost:11434/v1/chat/completions \\"
 echo "    -H 'Content-Type: application/json' \\"
 echo "    -d '{\"model\":\"customer-support\",\"messages\":[{\"role\":\"user\",\"content\":\"I was charged twice\"}]}'"
 echo ""
-echo "To run evaluation (Stage 6):"
-echo "  1. Add your OpenRouter API key to .env"
-echo "  2. cd notebooks && python 06_evaluation.py"
+echo "To run evaluation (Stage 6) — fine-tuned vs vanilla qwen2.5:3b, both local:"
+echo "  cd notebooks && ../.venv/bin/python -I -X utf8 06_evaluation.py"
+echo "  (or on Kaggle: notebooks/06_evaluation_kaggle.ipynb)"

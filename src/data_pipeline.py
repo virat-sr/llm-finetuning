@@ -5,13 +5,14 @@ Transforms raw customer support data into clean, deduplicated, PII-free
 training examples in chat-template format.
 
 Input:  Bitext Customer Support Dataset (HuggingFace Hub)
-Output: data/processed/{train,val,test}.jsonl
+Output: data/processed_v2/{train,val,test}.jsonl  (v2 format, see src/formatting.py)
 
 Run:    python -I src/data_pipeline.py
 """
 
 import json
 import hashlib
+import sys
 from pathlib import Path
 from collections import Counter
 
@@ -20,11 +21,15 @@ from datasketch import MinHash, MinHashLSH
 from presidio_analyzer import AnalyzerEngine
 from presidio_anonymizer import AnonymizerEngine
 
+# Shared v2 prompt format (python -I drops the script dir from sys.path)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from formatting import to_messages  # noqa: E402
+
 
 # ── Config ──────────────────────────────────────────────────────────────
 
 DATASET_NAME = "bitext/Bitext-customer-support-llm-chatbot-training-dataset"
-OUTPUT_DIR = Path("data/processed")
+OUTPUT_DIR = Path("data/processed_v2")
 RAW_DIR = Path("data/raw")
 
 MIN_TOKENS = 10       # discard examples shorter than this (word-level approx)
@@ -170,44 +175,32 @@ def quality_filter(ds):
 
     ds = ds.filter(is_quality, desc="Quality filtering")
     removed = before - len(ds)
-    print(f"   Removed {removed} low-quality examples")
-    print(f"   Remaining: {len(ds)} examples")
+    print(f"   Removed {removed} low-quality examples ({removed/before*100:.1f}%)")
     return ds
 
 
-# ── Step 5: Convert to Chat Template Format ────────────────────────────
+# ── Step 5: Format as Chat Template ────────────────────────────────────
 
 def to_chat_format(ds):
-    """Convert to chat-template JSONL format for SFT training.
+    """Convert to chat-template JSONL format for SFT training (v2 format).
 
     Output format (compatible with TRL SFTTrainer):
     {"messages": [
-        {"role": "system", "content": "..."},
-        {"role": "user", "content": "..."},
-        {"role": "assistant", "content": "..."}
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": "Ticket: ..."},
+        {"role": "assistant", "content": "Category: X\\n\\n<response>"}
     ]}
+
+    The category is the model's first output line, so it learns to classify.
+    (v1 put the category in the user message — see src/formatting.py.)
     """
     print("\n💬 Converting to chat template format...")
 
-    system_prompt = (
-        "A customer support agent for a SaaS platform. "
-        "Classify the ticket category and provide a helpful, "
-        "professional response."
-    )
-
     def format_example(example):
         return {
-            "messages": json.dumps([
-                {"role": "system", "content": system_prompt},
-                {
-                    "role": "user",
-                    "content": (
-                        f"Category: {example['category']}\n"
-                        f"Ticket: {example['instruction']}"
-                    ),
-                },
-                {"role": "assistant", "content": example["response"]},
-            ]),
+            "messages": json.dumps(to_messages(
+                example["category"], example["instruction"], example["response"]
+            )),
             "category": example["category"],
         }
 

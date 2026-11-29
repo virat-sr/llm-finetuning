@@ -1,0 +1,107 @@
+{
+  "stage": "Evaluation",
+  "sample_size": 300,
+  "test_data": "/kaggle/working/proj/data/test/test.jsonl",
+  "baseline_model": "qwen2.5:3b",
+  "finetuned_model": "customer-support",
+  "finetuned_prompt_format": "v2",
+  "finetuned_source": "model",
+  "judge_models": [
+    "llama3.1:8b",
+    "gemma2:9b"
+  ],
+  "judges": {
+    "llama3.1:8b": {
+      "finetuned": 13,
+      "baseline": 237,
+      "tie": 49,
+      "error": 1,
+      "finetuned_win_rate": 0.052,
+      "win_rate_ci95": [
+        0.0306,
+        0.0869
+      ],
+      "sign_test_p": 0.0,
+      "position_A_rate": 0.4582
+    },
+    "gemma2:9b": {
+      "finetuned": 84,
+      "baseline": 153,
+      "tie": 62,
+      "error": 1,
+      "finetuned_win_rate": 0.3544,
+      "win_rate_ci95": [
+        0.2963,
+        0.4172
+      ],
+      "sign_test_p": 0.0,
+      "position_A_rate": 0.4164
+    }
+  },
+  "baseline_scores": {
+    "accuracy": 0.7267,
+    "invalid_format_rate": 0.0,
+    "errors": 0,
+    "avg_rouge_l": 0.2047,
+    "avg_latency_seconds": 0.84,
+    "avg_tokens_per_response": 61.1,
+    "correct": 218,
+    "total": 300,
+    "top_confusions": [
+      "ACCOUNT \u2192 SUBSCRIPTION (12)",
+      "REFUND \u2192 INVOICE (8)",
+      "DELIVERY \u2192 SHIPPING (8)",
+      "ORDER \u2192 CANCEL (6)",
+      "ACCOUNT \u2192 ORDER (6)"
+    ],
+    "judge_win_rate:llama3.1:8b": 0.948,
+    "judge_win_rate:gemma2:9b": 0.6456
+  },
+  "finetuned_scores": {
+    "accuracy": 0.9167,
+    "invalid_format_rate": 0.0767,
+    "errors": 1,
+    "avg_rouge_l": 0.4422,
+    "avg_latency_seconds": 0.61,
+    "avg_tokens_per_response": 37.6,
+    "correct": 275,
+    "total": 300,
+    "top_confusions": [
+      "DELIVERY \u2192 INVALID (20)",
+      "SUBSCRIPTION \u2192 INVALID (3)",
+      "FEEDBACK \u2192 REFUND (1)"
+    ],
+    "judge_win_rate:llama3.1:8b": 0.052,
+    "judge_win_rate:gemma2:9b": 0.3544
+  },
+  "comparison": {
+    "Classification Accuracy": {
+      "Baseline": "72.7%",
+      "Fine-Tuned": "91.7%"
+    },
+    "Invalid Format Rate": {
+      "Baseline": "0.0%",
+      "Fine-Tuned": "7.7%"
+    },
+    "Reply ROUGE-L (vs reference)": {
+      "Baseline": "0.205",
+      "Fine-Tuned": "0.442"
+    },
+    "Judge Win Rate (llama3.1:8b, decisive pairs)": {
+      "Baseline": "94.8%",
+      "Fine-Tuned": "5.2%"
+    },
+    "Judge Win Rate (gemma2:9b, decisive pairs)": {
+      "Baseline": "64.6%",
+      "Fine-Tuned": "35.4%"
+    },
+    "Avg Latency (s)": {
+      "Baseline": "0.8",
+      "Fine-Tuned": "0.6"
+    },
+    "Avg Tokens/Response": {
+      "Baseline": "61",
+      "Fine-Tuned": "38"
+    }
+  }
+}

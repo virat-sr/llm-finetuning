@@ -2,9 +2,37 @@
 
 *An end-to-end LLM fine-tuning pipeline, and what I learned building it.*
 
-**Take raw customer support data → clean it → fine-tune a small LLM → align it with human preferences → compress it → serve it → prove it beats prompt engineering with numbers.**
+**Take raw customer support data → clean it → fine-tune a small LLM → align it with human preferences → compress it → serve it → measure it against prompt engineering with numbers.**
 
 This project builds and measures a complete fine-tuning pipeline for customer support ticket classification and response generation. Every stage is documented, every command is real, and every result is reproducible at zero cost using free-tier GPU resources.
+
+### Results at a glance (v3, 300 held-out test tickets)
+
+Fine-tuned Qwen 2.5 3B (SFT + DPO, GGUF Q4_K_M) vs **the same base model** with a 422-token few-shot prompt:
+
+| Metric | Prompted baseline | Fine-tuned v3 |
+|--------|------------------:|--------------:|
+| Classification accuracy (strict `Category: X` first line) | 72.7% | **91.7%** |
+| Prompt size per ticket | 422 tokens | **74 tokens** |
+| Avg latency (Kaggle T4, Ollama) | 0.8 s | **0.6 s** |
+| Reply ROUGE-L vs reference | 0.205 | **0.442** |
+| Pairwise judge wins, Llama 3.1 8B (both A/B orders) | **237** | 13 |
+| Pairwise judge wins, Gemma 2 9B (both A/B orders) | **153** | 84 |
+| Invalid format rate | **0.0%** | 7.7% |
+
+**Solved:** ticket routing. **Not solved:** reply quality. Replies came out accurate but curt, and ROUGE-L rated them higher while both judges preferred the baseline. Full analysis in [Results](#results).
+
+### Run it on Kaggle (public notebooks, in pipeline order)
+
+| Stage | Notebook | What it does |
+|-------|----------|--------------|
+| 1b | [stage1b-rewrite-v3](https://www.kaggle.com/code/viratsr/stage1b-rewrite-v3) | LLM rewrite of training replies with Qwen 2.5 7B (Ollama on T4 ×2) |
+| 2 | [stage2-sft-v3](https://www.kaggle.com/code/viratsr/stage2-sft-v3) | Supervised fine-tuning with QLoRA (Unsloth) |
+| 3 | [stage3-dpo-v3](https://www.kaggle.com/code/viratsr/stage3-dpo-v3) | DPO preference alignment |
+| 4 | [stage4-quant-v3](https://www.kaggle.com/code/viratsr/stage4-quant-v3) | Merge + GGUF export (Q8_0, Q4_K_M) |
+| 6 | [stage6-eval](https://www.kaggle.com/code/viratsr/stage6-eval) | Accuracy, ROUGE-L and order-swapped LLM-as-a-judge evaluation |
+
+To run them yourself: upload `data/processed_v3/` (plus `src/formatting.py` and `notebooks/06_evaluation.py` for Stage 6) as a Kaggle dataset, attach it, and add the `HF_TOKEN` / `WANDB_API_KEY` secrets.
 
 ```
  STAGE 1        STAGE 2       STAGE 3       STAGE 4       STAGE 5       STAGE 6
@@ -15,11 +43,14 @@ This project builds and measures a complete fine-tuning pipeline for customer su
 │the data│    │the     │    │to human│    │the     │    │as API  │    │before  │
 │        │    │model   │    │prefs   │    │model   │    │        │    │vs after│
 └────────┘    └────────┘    └────────┘    └────────┘    └────────┘    └────────┘
-  Laptop       Kaggle GPU    Kaggle GPU    Kaggle GPU    Docker        Laptop
-  ~30 min      ~2-3 hrs      ~30-60 min    ~10 min       ~5 min        ~40 min
+  Laptop       Kaggle GPU    Kaggle GPU    Kaggle GPU    Laptop        Laptop or
+                                                         (Ollama)      Kaggle GPU
+  ~30 min      ~1 hr         ~30-60 min    ~10 min       ~5 min        ~40 / ~15 min
 ```
 
-**Total cost: $0.** Free Kaggle GPUs for training, free HuggingFace for model hosting, free W&B for experiment tracking, local Docker for serving.
+**Total cost: $0.** Free Kaggle GPUs for training (and optionally evaluation), free HuggingFace for model hosting, free W&B for experiment tracking, and Ollama on your laptop (native or Docker) for serving and evaluation.
+
+**Setup is hybrid:** training (Stages 2–4) needs a GPU, so it runs on Kaggle. Data processing and serving run locally. Evaluation runs either locally or on Kaggle with `notebooks/06_evaluation_kaggle.ipynb`.
 
 ---
 
@@ -65,7 +96,9 @@ Customer support is **primarily a form problem**: the taxonomy is fixed, the ton
 
 ### What this project proves
 
-A **3B parameter model fine-tuned on 21K examples** can match or outperform a **7B model with an expensive system prompt** — at zero API cost, running locally on a laptop.
+A **3B model fine-tuned on 21K examples** should classify tickets and write on-brand replies better than **the same 3B model (Qwen2.5-3B-Instruct) with a few-shot system prompt**, at zero API cost. Using the same base model for both means the comparison measures only what fine-tuning adds.
+
+> **Status:** v3 meets the claim on **classification** (91.7% vs 72.7%) but **not on replies**: both judges preferred the prompted baseline's replies. v1 never learned to output a category; v2 fixed that; v3 cleaned the training replies and over-shortened them. See [Results](#results) for the numbers and what went wrong.
 
 ---
 
@@ -74,35 +107,28 @@ A **3B parameter model fine-tuned on 21K examples** can match or outperform a **
 If you just want to try the trained model without rebuilding the whole pipeline:
 
 ```bash
-# 1. Install Docker Desktop and start it
+# Mac: installs a venv, downloads the GGUF, creates the Ollama models
+brew install ollama && brew services start ollama
+./setup_mac.sh                     # v2 model (after retraining)
+# MODEL_VERSION=v1 ./setup_mac.sh  # original v1 model
 
-# 2. Clone/copy this project
-cd llm-finetuning-field-notes
-
-# 3. Download the quantized model (3 GB)
-pip install huggingface-hub
-python -c "
-from huggingface_hub import hf_hub_download
-hf_hub_download('hadeis/customer-support-qwen25-3b-gguf',
-                'Qwen2.5-3B-Instruct.Q8_0.gguf', local_dir='models')
-"
-
-# 4. Start the server
-docker compose up -d
-
-# 5. Create the model in Ollama
-docker exec llm-finetuning-field-notes-ollama-1 ollama create customer-support -f //Modelfile
-
-# 6. Send a test ticket
+# Send a test ticket
 curl http://localhost:11434/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{"model":"customer-support","messages":[{"role":"user","content":"Ticket: I was charged twice for order #12345"}]}'
-
-# 7. Stop when done
-docker compose down
 ```
 
-The API is OpenAI-compatible — any tool that works with the OpenAI API works with this endpoint (just point it at `http://localhost:11434`).
+<details><summary>Docker instead of native Ollama (Linux/Windows; CPU-only on Mac)</summary>
+
+```bash
+# Download the GGUF named in Modelfile's FROM line into models/, then:
+docker compose up -d
+docker exec llm-finetuning-field-notes-ollama-1 ollama create customer-support -f //Modelfile
+docker compose down   # when done
+```
+</details>
+
+The API is OpenAI-compatible: any tool that works with the OpenAI API works with this endpoint (just point it at `http://localhost:11434`).
 
 ---
 
@@ -120,11 +146,11 @@ You can! But it has real costs:
 
 | Problem | With prompting | With fine-tuning |
 |---------|---------------|-----------------|
-| **Rules and taxonomy** | 4,000 tokens re-sent every API call | Learned in the weights — zero overhead |
+| **Rules and taxonomy** | ~420-token taxonomy + few-shot prompt re-sent every call | Learned in the weights: ~75-token prompt |
 | **Tone consistency** | Drifts after a few turns | Consistent across all interactions |
-| **Format compliance** | Hallucinates invalid categories ~12% | Outputs only trained categories |
+| **Format compliance** | Depends on the prompt (our 3B baseline: 98–100% valid) | Trained to always start with `Category: X` (v2) |
 | **Learning from corrections** | Corrections are lost | Retrain monthly on corrected data |
-| **Cost at 8K tickets/month** | ~$96–136/month (API fees) | ~$0.64/month (self-hosted) |
+| **Cost** | API fees if hosted; more prompt tokens per ticket if self-hosted | Self-hosted, short prompt |
 
 ### What is QLoRA?
 
@@ -174,12 +200,11 @@ Quality loss is minimal (~1%). Think of it like JPEG compression — a 90% quali
 | **Kaggle** | Free T4 GPU for training | [kaggle.com](https://www.kaggle.com) (verify phone for GPU access) |
 | **HuggingFace** | Model hosting + dataset access | [huggingface.co](https://huggingface.co) |
 | **Weights & Biases** | Experiment tracking | [wandb.ai](https://wandb.ai) |
-| **OpenRouter** | Free LLM API for baseline eval | [openrouter.ai](https://openrouter.ai) |
 
 ### Local machine
 
 - **Python 3.10+**
-- **Docker Desktop** (for serving with Ollama)
+- **Ollama** (`brew install ollama` on Mac, which uses the Apple GPU), or **Docker Desktop** to run Ollama in a container (CPU-only on Mac)
 - **pip** (Python package manager)
 - **Git**
 
@@ -228,9 +253,15 @@ python -I -X utf8 src/data_pipeline.py
 ### Output
 
 ```
-data/processed/train.jsonl  — 20,966 examples (training)
-data/processed/val.jsonl    —  2,621 examples (validation during training)
-data/processed/test.jsonl   —  2,621 examples (final evaluation — used once)
+data/processed_v2/train.jsonl  — 20,966 examples (training)
+data/processed_v2/val.jsonl    —  2,621 examples (validation during training)
+data/processed_v2/test.jsonl   —  2,621 examples (final evaluation)
+```
+
+Already have v1 data in `data/processed/`? Convert it without rerunning the pipeline (same splits, so the same test tickets):
+
+```bash
+python3 -I src/reformat_v2.py
 ```
 
 ### What each example looks like
@@ -239,14 +270,16 @@ data/processed/test.jsonl   —  2,621 examples (final evaluation — used once)
 {
   "category": "REFUND",
   "messages": [
-    {"role": "system", "content": "A customer support agent for a SaaS platform..."},
-    {"role": "user", "content": "Category: REFUND\nTicket: I need a refund for the broken item"},
-    {"role": "assistant", "content": "I apologize for the inconvenience. I'll process your refund..."}
+    {"role": "system", "content": "You are a customer support agent... Classify the ticket into exactly one category: ACCOUNT, CANCEL, ... Reply in this format: Category: <CATEGORY> ..."},
+    {"role": "user", "content": "Ticket: I need a refund for the broken item"},
+    {"role": "assistant", "content": "Category: REFUND\n\nI apologize for the inconvenience. I'll process your refund..."}
   ]
 }
 ```
 
-The model learns: given a ticket, produce a response in this exact format, tone, and style.
+The model learns: given **only** the ticket, output the category on the first line, then a reply in the trained tone and style. The prompt format lives in one place, `src/formatting.py`, shared by data, training, serving and eval.
+
+> **v1 lesson:** v1 put `Category: REFUND` in the *user* message. The model was handed the answer during training, so it never learned to classify. At eval time the field was blank, and the model just wrote a reply.
 
 ### Why these steps matter
 
@@ -266,7 +299,7 @@ The model learns: given a ticket, produce a response in this exact format, tone,
 
 **Runs on:** Kaggle Notebook with T4 GPU (free)
 
-**Time:** ~2–3 hours
+**Time:** ~1 hour (v2: 1 epoch)
 
 ### What happens
 
@@ -274,7 +307,8 @@ The model learns: given a ticket, produce a response in this exact format, tone,
 Base model (Qwen 2.5 3B — knows language, knows nothing about support tickets)
     ↓ Load in 4-bit mode (QLoRA — fits in 16GB T4 GPU)
     ↓ Attach LoRA adapters (small trainable layers, ~1% of parameters)
-    ↓ Train on 20,966 examples for 2 epochs
+    ↓ Train on 20,966 examples for 1 epoch, loss only on the assistant reply
+    ↓ Check classification accuracy on 200 validation tickets (target ≥ 90%)
     ↓ Monitor loss on W&B (loss goes down = model is learning)
     ↓ Merge adapters into base model
 Fine-tuned model (knows how to classify tickets and write support responses)
@@ -284,7 +318,7 @@ Fine-tuned model (knows how to classify tickets and write support responses)
 
 1. Go to [kaggle.com](https://www.kaggle.com) → New Notebook → GPU T4
 2. Add your secrets: `HF_TOKEN`, `WANDB_API_KEY`
-3. Upload `data/processed/` as a dataset, or push it to HuggingFace first
+3. Upload `data/processed_v2/` as a Kaggle dataset (or a new version of `fine-tune-data`) and attach it
 4. Paste the contents of `notebooks/02_sft_training.py`
 5. Run all cells
 
@@ -335,7 +369,8 @@ The merged model is pushed to HuggingFace Hub:
 
 ```
 SFT model (knows what to say, but doesn't distinguish good from great)
-    ↓ Create preference pairs: good response (chosen) vs bad response (rejected)
+    ↓ Create preference pairs: dataset answer (chosen) vs
+    ↓   50% wrong category + same reply, 50% right category + vaguer reply (rejected)
     ↓ Train with DPO: "prefer chosen, avoid rejected"
     ↓ 1 epoch, 4,500 pairs, beta=0.1
 Aligned model (consistently produces the higher-quality response style)
@@ -370,18 +405,22 @@ epochs = 1           # DPO converges fast — more epochs = overfitting
 
 The chosen response is specific, actionable, and professional. The rejected one is vague and passes the buck. DPO trains the model to generate responses like the chosen one.
 
-### Results
+In v2, half the rejected answers have the **same reply but a wrong, easily confused category** (ACCOUNT↔SUBSCRIPTION, ORDER↔DELIVERY, REFUND↔INVOICE, ...). This teaches the classification boundary directly. The other half keep the right category with a vaguer reply of similar length, so DPO can't just learn "longer is better".
+
+### Results (v1)
 
 ```
-Reward accuracy: 1.0    — model always prefers chosen over rejected ✅
-Loss: 0.0014            — well converged ✅
+Reward accuracy: 1.0    — model always prefers chosen over rejected
+Loss: 0.0014            — converged almost immediately
 W&B: https://wandb.ai/vsrivastava-dev-srm-institute-of-science-and-technology/huggingface/runs/0f3534qw
 ```
 
+> **v1 lesson:** a perfect 1.0 straight away means the pairs were too easy. 40% of the rejected answers were a two-sentence generic reply, so the model learned little beyond "be longer". With v2's harder pairs, expect reward accuracy to *climb* toward ~0.9 rather than start at 1.0.
+
 ### Output
 
-The aligned model is pushed to HuggingFace Hub:
-**[hadeis/customer-support-qwen25-3b-dpo](https://huggingface.co/hadeis/customer-support-qwen25-3b-dpo)**
+The aligned model is pushed to HuggingFace Hub: `hadeis/customer-support-qwen25-3b-dpo-v2`
+(v1: **[hadeis/customer-support-qwen25-3b-dpo](https://huggingface.co/hadeis/customer-support-qwen25-3b-dpo)**)
 
 ---
 
@@ -431,8 +470,9 @@ Professional tone ✅ | Template placeholders ✅ | Actionable ✅
 
 ### Output
 
-The GGUF is on HuggingFace Hub:
-**[hadeis/customer-support-qwen25-3b-gguf](https://huggingface.co/hadeis/customer-support-qwen25-3b-gguf)** — `Qwen2.5-3B-Instruct.Q8_0.gguf` (3.06 GB)
+The GGUFs go to `hadeis/customer-support-qwen25-3b-gguf-v2` under fixed names: `customer-support-3b-v2.Q4_K_M.gguf` (served by default, ~1.9 GB) and `customer-support-3b-v2.Q8_0.gguf`. Setup and eval fall back to Q8_0 if the Q4_K_M export fails.
+
+v1: **[hadeis/customer-support-qwen25-3b-gguf](https://huggingface.co/hadeis/customer-support-qwen25-3b-gguf)**, `Qwen2.5-3B-Instruct.Q8_0.gguf` only (3.06 GB). The v1 Q4_K_M export failed silently. Q8_0 is about 2× slower to serve than the Q4_K_M baseline, which explains part of v1's latency gap.
 
 ---
 
@@ -440,17 +480,16 @@ The GGUF is on HuggingFace Hub:
 
 **Goal:** Run the model as an API endpoint that accepts tickets and returns responses.
 
-**Runs on:** Your laptop with Docker
+**Runs on:** Your laptop: native Ollama (recommended on Mac, uses the Apple GPU) or Ollama in Docker
 
-**Time:** ~5 minutes setup (after Docker image download)
+**Time:** ~5 minutes setup
 
 ### What happens
 
 ```
 GGUF file on HuggingFace
     ↓ Download to local models/ directory
-    ↓ Start Ollama in Docker (docker compose up)
-    ↓ Create model from Modelfile
+    ↓ Create model from Modelfile (same system prompt as training)
     ↓ API ready at http://localhost:11434
 Any HTTP client can send tickets and get back classifications + responses
 ```
@@ -458,27 +497,17 @@ Any HTTP client can send tickets and get back classifications + responses
 ### Commands
 
 ```bash
-# 1. Download the model (3 GB)
-pip install huggingface-hub
-python -c "
-from huggingface_hub import hf_hub_download
-hf_hub_download('hadeis/customer-support-qwen25-3b-gguf',
-                'Qwen2.5-3B-Instruct.Q8_0.gguf', local_dir='models')
-"
+# Native Ollama (Mac): does everything below, plus pulls the qwen2.5:3b baseline
+./setup_mac.sh
 
-# 2. Start Docker Desktop, then:
+# Or with Docker: put the GGUF named in Modelfile's FROM line into models/, then
 docker compose up -d
-
-# 3. Wait ~10 seconds for Ollama to start, then create the model:
 docker exec llm-finetuning-field-notes-ollama-1 ollama create customer-support -f //Modelfile
 
-# 4. Test it:
+# Test it:
 curl http://localhost:11434/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{"model":"customer-support","messages":[{"role":"user","content":"Ticket: I was charged twice"}]}'
-
-# 5. Stop when done:
-docker compose down
 ```
 
 ### How it works
@@ -487,14 +516,15 @@ The `docker-compose.yml` runs the official `ollama/ollama` Docker image and moun
 
 Ollama provides an **OpenAI-compatible API** — the same `/v1/chat/completions` endpoint that the OpenAI SDK uses. This means any tool that works with the OpenAI API (LangChain, LlamaIndex, custom scripts) works with this model by just changing the base URL to `http://localhost:11434`.
 
-### Performance (CPU inference)
+### Performance (v1 model, Q8_0)
 
-```
-Avg latency:  20.7 seconds per ticket
-Throughput:   5.5 tokens/second
-```
+| Where | Avg latency per ticket |
+|-------|------------------------|
+| Docker, CPU only (Windows laptop) | 20.7 s (5.5 tokens/s) |
+| Native Ollama, Apple GPU (Mac) | ~3–9 s |
+| Ollama on a Kaggle T4 GPU | 3.0 s |
 
-This is CPU-only inference in Docker. With a GPU, expect 10–50× faster. For production use at scale, you'd use [vLLM](https://docs.vllm.ai/) with a GPU.
+CPU-only inference is slow. With a GPU it's several times faster. For production use at scale, you'd use [vLLM](https://docs.vllm.ai/) with a GPU.
 
 ---
 
@@ -502,87 +532,161 @@ This is CPU-only inference in Docker. With a GPU, expect 10–50× faster. For p
 
 **Goal:** Measure the fine-tuned model against a prompt-engineering baseline and produce a comparison report.
 
-**Runs on:** Your laptop (Ollama for fine-tuned model, OpenRouter API for baseline)
+**Runs on:** your laptop (Ollama) **or** a free Kaggle T4 GPU (`notebooks/06_evaluation_kaggle.ipynb`). Both run the same `notebooks/06_evaluation.py` on the same tickets.
 
-**Time:** ~40 minutes (100 test tickets × 2 models)
+**Time:** ~40 min on a Mac (100 tickets × 2 models), ~15 min on Kaggle (+ optional judge)
 
 ### What happens
 
 ```
-100 test tickets (sampled from 2,621 total)
+100 test tickets (seed 42, sampled from 2,621 held-out tickets)
     ↓
-    ├── Fine-tuned model (Ollama, localhost)
-    │   - Simple system prompt, no few-shot examples needed
+    ├── Fine-tuned model (customer-support)
+    │   - Same short system prompt it was trained with (~75 tokens)
     │
-    └── Baseline model (Qwen 2.5 7B via OpenRouter)
-        - 4,000-token system prompt with full taxonomy
-        - 3 few-shot examples (~2,000 tokens)
+    └── Baseline: vanilla qwen2.5:3b, the same base model without fine-tuning
+        - Taxonomy + rules + 3 few-shot examples (~420 tokens)
     ↓
-Compare: classification accuracy, hallucination rate, latency
+Score: strict classification, reply quality (ROUGE-L, optional judge), latency
     ↓
-Comparison report (results/comparison_report.md)
+Comparison report (results/comparison_report<tag>.md)
 ```
 
-### Commands
+### Commands (local)
 
 ```bash
-# 1. Make sure Ollama is running (Stage 5)
-# 2. Set your OpenRouter API key in .env:
-#    OPENROUTER_API_KEY=sk-or-v1-xxxxxxxxxxxxx
-
-# 3. Install dependencies
-pip install python-dotenv
-
-# 4. Run evaluation
+./setup_mac.sh            # creates customer-support + pulls qwen2.5:3b
 cd notebooks
-python -I -X utf8 06_evaluation.py
+../.venv/bin/python -I -X utf8 06_evaluation.py
+
+# Options (env vars): SAMPLE_SIZE=500, JUDGE_MODEL=qwen2.5:7b, RESULTS_TAG=_v2,
+# FINETUNED_FORMAT=v1 (to evaluate the v1 model with its original prompt)
 ```
+
+### Commands (Kaggle)
+
+1. Create a Kaggle dataset with `data/processed_v2/test.jsonl`, `notebooks/06_evaluation.py` and `src/formatting.py`
+2. New notebook: **File → Import Notebook** → `notebooks/06_evaluation_kaggle.ipynb`
+3. Settings: **GPU T4 x1**, **Internet On**, then **Add Data** → your dataset
+4. Set `MODEL_VERSION` (`v2` / `v1`) in the first cell, then **Run All**
+5. Download `/kaggle/working/proj/results/` from the Output panel
+
+No API keys needed: Ollama runs inside the notebook, serving the fine-tuned model, the baseline and the `qwen2.5:7b` judge on the GPU.
 
 ### What it measures
 
 | Metric | What it means |
 |--------|--------------|
-| **Classification accuracy** | Does the model pick the correct category (BILLING, REFUND, etc.)? |
-| **Hallucination rate** | Does the model invent categories that don't exist in the taxonomy? |
-| **Latency** | How long per ticket? |
-| **Tokens per response** | How verbose is each response? |
+| **Classification accuracy** | The first line must be `Category: <one of the 11>` and match the label |
+| **Invalid format rate** | Responses whose first line isn't a valid `Category:` line |
+| **Reply ROUGE-L** | Word overlap with the reference reply: does it match the trained tone and structure? |
+| **Judge win rate** | Optional (`JUDGE_MODEL`): a separate model picks the better reply, with A/B order randomized |
+| **Latency / tokens** | Speed and verbosity per ticket |
+
+> **v1 lesson:** v1's scorer searched the *whole reply* for any category word. A reply mentioning "account" counted as ACCOUNT, so lucky matches inflated scores. v2 parses only the first line.
 
 ### The comparison
 
-The baseline uses a **larger model** (Qwen 2.5 7B — 2.3× more parameters) with an **expensive prompt** (4,000-token system prompt + 3 few-shot examples). The fine-tuned model uses a **smaller model** (3B) with a **minimal prompt** (the knowledge is in the weights).
+Both sides use **the same 3B base model**. The baseline gets the taxonomy, rules and examples in a long prompt. The fine-tuned model gets a short prompt, because the knowledge is in its weights. So any gap measures what fine-tuning adds, not model size.
 
-This is the whole point: a small fine-tuned model can match or beat a large prompted model on a specific task.
+(The original plan used Qwen 2.5 7B via OpenRouter as the baseline. The evaluation actually ran against the 3B model, locally and on Kaggle. OpenRouter is still supported: set `BASELINE_URL` and `BASELINE_MODEL` plus `OPENROUTER_API_KEY` in `.env`.)
 
 ### Output
 
 ```
-results/evaluation_report.json    — full metrics
-results/comparison_report.md      — readable comparison table
-results/finetuned_predictions.json — all fine-tuned model outputs
-results/baseline_predictions.json  — all baseline model outputs
+results/evaluation_report<tag>.json      — full metrics
+results/comparison_report<tag>.md        — readable comparison table
+results/finetuned_predictions<tag>.json  — all fine-tuned model outputs
+results/baseline_predictions<tag>.json   — all baseline model outputs
 ```
 
 ---
 
 ## Results
 
-*(Results from the evaluation run on 100 test tickets)*
+### v1: the baseline won (100 test tickets, vs vanilla qwen2.5:3b + few-shot prompt)
 
-| Metric | Prompting Baseline (7B + system prompt) | Fine-Tuned Model (3B, no prompt) |
-|--------|----------------------------------------|----------------------------------|
-| Classification Accuracy | — | — |
-| Hallucination Rate | — | — |
-| Avg Latency | — | — |
-| Cost per 1K tickets | ~$12–17 (API) | ~$0 (self-hosted) |
+| Metric | Baseline (Mac) | Fine-tuned v1 (Mac) | Baseline (Kaggle T4) | Fine-tuned v1 (Kaggle T4) |
+|--------|---------------:|--------------------:|---------------------:|--------------------------:|
+| Classification accuracy | **77%** | 55% | **73%** | 55% |
+| No valid category ("hallucination") | **2%** | 22% | **0%** | 22% |
+| Avg latency | 11.9 s (Docker, CPU) | 8.8 s (Apple GPU) | **1.3 s** | 3.0 s |
+| Avg tokens/response | 64 | 103 | 66 | 102 |
 
-> **Note:** Fill in after Stage 6 evaluation completes. See `results/comparison_report.md` for the final numbers.
+*Scored with v1's loose scorer (any category word anywhere in the reply). Under v2's strict first-line scorer, v1 scores 0%, because it never outputs a `Category:` line. Latency on the Mac isn't comparable: the two models ran on different hardware.*
+
+### What went wrong in v1
+
+1. **The model was never asked to classify.** The category was in the *input* during training (`Category: X\nTicket: ...`), so it learned to write replies, not to pick categories. The 55% came from replies that happened to mention a category word.
+2. **Loss on the prompt.** SFT trained on the system prompt and ticket too, not just the answer.
+3. **Prompts didn't match.** Training, the Modelfile (which listed `BILLING`, not a real category) and the eval each used a different system prompt.
+4. **DPO pairs were too easy.** Reward accuracy hit 1.0 at once. The model mostly learned "longer is better", not better classification.
+5. **Served the bigger Q8_0 file** (the Q4_K_M export failed silently), with longer replies. That made it ~2× slower than the baseline on the same GPU.
+6. **Loose scorer.** Any category word anywhere in the reply counted.
+
+What v1 *did* learn: the dataset's tone and structure. Its replies read like the reference answers (on a 5-ticket spot check, a judge preferred them 4–1).
+
+### What changed in v2
+
+| Fix | Where |
+|-----|-------|
+| Model outputs `Category: X` first; the input is only the ticket | `src/formatting.py`, `src/reformat_v2.py`, `src/data_pipeline.py` |
+| One shared system prompt for data, training, Modelfile and eval | `src/formatting.py` (inline copies in the Kaggle notebooks) |
+| Loss only on the assistant reply; 1 epoch; val accuracy check | `notebooks/02_sft_training.py` |
+| Harder DPO pairs: wrong-category + length-matched degraded replies | `notebooks/03_dpo_training.py` |
+| Fixed GGUF names, Q4_K_M served by default (Q8_0 fallback) | `notebooks/04_quantization_kaggle.py`, `setup_mac.sh` |
+| Strict first-line scorer, ROUGE-L, optional judge, same-server baseline | `notebooks/06_evaluation.py` |
+
+### v2 (100 test tickets)
+
+| Metric | Baseline (qwen2.5:3b + prompt) | Fine-tuned v2 |
+|--------|-------------------------------:|--------------:|
+| Classification accuracy | 71.0% | **95.0%** |
+| Invalid format rate | **0.0%** | 2.0% |
+| Reply ROUGE-L | 0.240 | **0.365** |
+| Judge win rate (qwen2.5:7b, single random order) | **53.5%** | 46.5% |
+| Avg latency (Kaggle T4) | **0.8 s** | 1.8 s |
+
+Classification was fixed. Replies copied the dataset's padded style (~104 words, stock openers, "contact our support team" deflections), and the single-order judge showed position bias (it picked reply B 61% of the time). Reports: `results/*_kaggle_v2.*`.
+
+### What changed in v3
+
+| Change | Where |
+|--------|-------|
+| Training replies rewritten to be concise by Qwen 2.5 7B, with placeholder and deflection checks (87% passed; the rest keep the original) | `src/rewrite_v3.py`, `notebooks/01b_rewrite_v3_kaggle.ipynb` |
+| DPO gains a third rejected kind: the original padded reply | `notebooks/03_dpo_training.py` |
+| Two judges from other model families (Llama 3.1 8B, Gemma 2 9B), each pair judged in both A/B orders, sign test + Wilson CI | `notebooks/06_evaluation.py` |
+| 300 test tickets instead of 100 | `notebooks/06_evaluation_kaggle.ipynb` |
+
+### v3 (300 test tickets)
+
+| Metric | Baseline (qwen2.5:3b + prompt) | Fine-tuned v3 |
+|--------|-------------------------------:|--------------:|
+| Classification accuracy | 72.7% | **91.7%** |
+| Invalid format rate | **0.0%** | 7.7% |
+| Reply ROUGE-L | 0.205 | **0.442** |
+| Judge `llama3.1:8b`: wins / ties | **237** / 49 | 13 / 49 |
+| Judge `gemma2:9b`: wins / ties | **153** / 62 | 84 / 62 |
+| Avg latency (Kaggle T4) | 0.8 s | **0.6 s** |
+| Avg tokens/response | 61 | **38** |
+
+Both judge results are significant (p < 0.001). Judges picked position A 46% / 42% of the time, so position bias is controlled. If a category name anywhere on the first line counted, accuracy would be 99.3%. Reports: `results/*_kaggle_v3_n300.*`.
+
+### What went wrong in v3
+
+1. **The rewrite over-shortened the replies.** The prompt targeted 40–80 words and asked for an opening sentence addressing the issue, but rewrites averaged 35 words (from ~104), and removing stock openers also removed the acknowledgement. The model copied this: 26-word replies vs the baseline's 46. Validation checked placeholders, not length or tone.
+2. **DPO saturated.** With the original padded reply as a rejected answer, the pairs were easy: loss ≈ 0.001 and reward accuracy 1.0 by mid-epoch. It reinforced "shorter is better", and most likely loosened the format (`Category: order`, `Category: DEL Delivery`).
+3. **ROUGE-L pointed the wrong way.** It rewards overlap with the (short) references, not helpfulness. Only the pairwise judges caught the regression.
+4. **The ceiling check was skipped.** `SOURCE = "reference"` in the Kaggle eval notebook scores the cleaned references against the baseline before any training. Running it first would likely have flagged the problem.
+
+**Next (v4):** enforce the length target and an acknowledgement sentence when validating rewrites; run the ceiling check before training; gentler DPO (fewer steps, higher β, curt replies as rejected answers); evaluate the SFT-only model to isolate DPO's effect.
 
 ### Serving metrics
 
 ```json
 {
-  "model": "customer-support (Q8_0, 3.06 GB)",
-  "runtime": "Ollama in Docker (CPU)",
+  "model": "customer-support v1 (Q8_0, 3.06 GB)",
+  "runtime": "Ollama in Docker (CPU, Windows laptop)",
   "avg_latency_seconds": 20.72,
   "tokens_per_second": 5.5
 }
@@ -593,7 +697,7 @@ results/baseline_predictions.json  — all baseline model outputs
 | Stage | Key metric | Value |
 |-------|-----------|-------|
 | SFT | Training loss (final) | Converged |
-| DPO | Reward accuracy | **1.0** (perfect on eval set) |
+| DPO | Reward accuracy | 1.0 from the start (v1: pairs too easy, see above) |
 | DPO | Loss | **0.0014** |
 | Quantization | Size reduction | 6 GB → 3.06 GB (1.9× compression) |
 
@@ -609,23 +713,30 @@ llm-finetuning-field-notes/
 ├── Modelfile                           ← Ollama model configuration
 ├── docker-compose.yml                  ← Docker setup for Ollama serving
 ├── .env                                ← API keys (not committed — create from .env.example)
-├── setup_mac.sh                        ← Download script for Mac setup
+├── setup_mac.sh                        ← Mac setup: venv, GGUF download, Ollama models
 │
 ├── data/
-│   └── processed/
-│       ├── train.jsonl                 ← 20,966 training examples
-│       ├── val.jsonl                   ← 2,621 validation examples
-│       └── test.jsonl                  ← 2,621 test examples
+│   ├── processed/                      ← v1 format (category in the input)
+│   ├── processed_v2/                   ← v2 format (model outputs the category)
+│   │   ├── train.jsonl                 ← 20,966 training examples
+│   │   ├── val.jsonl                   ← 2,621 validation examples
+│   │   └── test.jsonl                  ← 2,621 test examples
+│   └── processed_v3/                   ← v3: rewritten concise replies + original_reply + rewrite_status
 │
 ├── notebooks/
+│   ├── 01b_rewrite_v3_kaggle.ipynb     ← Stage 1b: LLM rewrite of training replies (Kaggle T4 ×2)
 │   ├── 02_sft_training.py              ← Stage 2: SFT (run on Kaggle)
 │   ├── 03_dpo_training.py              ← Stage 3: DPO (run on Kaggle)
 │   ├── 04_quantization_kaggle.py       ← Stage 4: Quantization (run on Kaggle)
 │   ├── 05_serving.py                   ← Stage 5: Serving setup + throughput test
-│   └── 06_evaluation.py               ← Stage 6: Evaluation + comparison report
+│   ├── 06_evaluation.py                ← Stage 6: Evaluation + comparison report (local or Kaggle)
+│   └── 06_evaluation_kaggle.ipynb      ← Stage 6 on a Kaggle T4 (import this notebook)
 │
 ├── src/
-│   └── data_pipeline.py               ← Stage 1: Data processing script
+│   ├── data_pipeline.py                ← Stage 1: Data processing script
+│   ├── formatting.py                   ← Shared prompt format + strict category parser
+│   ├── reformat_v2.py                  ← Convert v1 processed data to v2
+│   └── rewrite_v3.py                   ← v2 → v3: concise reply rewrite with validation
 │
 └── results/
     ├── serving_metrics.json            ← Stage 5 throughput numbers
@@ -642,6 +753,10 @@ llm-finetuning-field-notes/
 | **SFT** | Fine-tuned on 21K support tickets | [hadeis/customer-support-qwen25-3b-sft](https://huggingface.co/hadeis/customer-support-qwen25-3b-sft) |
 | **DPO** | SFT + preference alignment | [hadeis/customer-support-qwen25-3b-dpo](https://huggingface.co/hadeis/customer-support-qwen25-3b-dpo) |
 | **GGUF** | Quantized for serving (Q8_0, 3.06 GB) | [hadeis/customer-support-qwen25-3b-gguf](https://huggingface.co/hadeis/customer-support-qwen25-3b-gguf) |
+| **v2** | SFT / DPO / GGUF | `hadeis/customer-support-qwen25-3b-{sft,dpo,gguf}-v2` |
+| **SFT v3** | SFT on the rewritten replies | [hadeis/customer-support-qwen25-3b-sft-v3](https://huggingface.co/hadeis/customer-support-qwen25-3b-sft-v3) |
+| **DPO v3** | SFT v3 + preference alignment | [hadeis/customer-support-qwen25-3b-dpo-v3](https://huggingface.co/hadeis/customer-support-qwen25-3b-dpo-v3) |
+| **GGUF v3** | Q4_K_M (1.9 GB) and Q8_0, the evaluated model | [hadeis/customer-support-qwen25-3b-gguf-v3](https://huggingface.co/hadeis/customer-support-qwen25-3b-gguf-v3) |
 
 ---
 
@@ -716,7 +831,7 @@ Corporate firewalls with TLS inspection block Ollama's registry. **Workaround:**
 
 ### Q4_K_M quantization not available
 
-Unsloth's `save_pretrained_gguf` with `q4_k_m` requires the llama.cpp C++ quantizer under the hood. If it fails silently, use `q8_0` instead — for a 3B model the size difference (3 GB vs 1.8 GB) is not critical.
+Unsloth's `save_pretrained_gguf` with `q4_k_m` requires the llama.cpp C++ quantizer under the hood, and it failed silently in v1. Stage 4 now skips a missing Q4_K_M with a warning, and `setup_mac.sh` and the Kaggle eval fall back to Q8_0 automatically. Q4_K_M is worth having: it's about half the size and noticeably faster to serve.
 
 ### Unicode/emoji errors on Windows
 
@@ -729,12 +844,13 @@ Run Python with the `-X utf8` flag: `python -I -X utf8 script.py`. The scripts u
 | Resource | Provider | Cost |
 |----------|----------|------|
 | Data processing | Laptop CPU | **$0** |
-| SFT training (~2–3 hrs on T4) | Kaggle free tier | **$0** |
+| SFT training (~1 hr on T4) | Kaggle free tier | **$0** |
 | DPO training (~1 hr on T4) | Kaggle free tier | **$0** |
 | Quantization (~10 min on T4) | Kaggle free tier | **$0** |
 | Model storage | HuggingFace Hub | **$0** |
 | Experiment tracking | W&B free tier | **$0** |
-| Serving | Docker on laptop | **$0** |
+| Serving | Ollama on laptop (native or Docker) | **$0** |
+| Evaluation | Laptop, or Kaggle free tier | **$0** |
 | **Total** | | **$0** |
 
 ---

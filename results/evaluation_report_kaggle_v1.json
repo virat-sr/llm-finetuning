@@ -1,0 +1,76 @@
+{
+  "stage": "Evaluation",
+  "sample_size": 100,
+  "test_data": "/kaggle/working/proj/data/processed_v2/test.jsonl",
+  "baseline_model": "qwen2.5:3b",
+  "finetuned_model": "customer-support",
+  "finetuned_prompt_format": "v1",
+  "judge_model": "qwen2.5:7b",
+  "judge_votes": {
+    "finetuned": 54,
+    "baseline": 45,
+    "unclear": 1
+  },
+  "baseline_scores": {
+    "accuracy": 0.7,
+    "invalid_format_rate": 0.0,
+    "errors": 0,
+    "avg_rouge_l": 0.2446,
+    "avg_latency_seconds": 1.3,
+    "avg_tokens_per_response": 61.4,
+    "correct": 70,
+    "total": 100,
+    "top_confusions": [
+      "REFUND \u2192 INVOICE (6)",
+      "ACCOUNT \u2192 SUBSCRIPTION (5)",
+      "ACCOUNT \u2192 ORDER (4)",
+      "ORDER \u2192 DELIVERY (3)",
+      "ORDER \u2192 CANCEL (2)"
+    ],
+    "judge_win_rate": 0.4545
+  },
+  "finetuned_scores": {
+    "accuracy": 0.0,
+    "invalid_format_rate": 0.99,
+    "errors": 1,
+    "avg_rouge_l": 0.3305,
+    "avg_latency_seconds": 2.04,
+    "avg_tokens_per_response": 100.8,
+    "correct": 0,
+    "total": 100,
+    "top_confusions": [
+      "ACCOUNT \u2192 INVALID (25)",
+      "REFUND \u2192 INVALID (16)",
+      "ORDER \u2192 INVALID (14)",
+      "FEEDBACK \u2192 INVALID (9)",
+      "INVOICE \u2192 INVALID (7)"
+    ],
+    "judge_win_rate": 0.5455
+  },
+  "comparison": {
+    "Classification Accuracy": {
+      "Baseline": "70.0%",
+      "Fine-Tuned": "0.0%"
+    },
+    "Invalid Format Rate": {
+      "Baseline": "0.0%",
+      "Fine-Tuned": "99.0%"
+    },
+    "Reply ROUGE-L (vs reference)": {
+      "Baseline": "0.245",
+      "Fine-Tuned": "0.331"
+    },
+    "Judge Win Rate (qwen2.5:7b)": {
+      "Baseline": "45.5%",
+      "Fine-Tuned": "54.5%"
+    },
+    "Avg Latency (s)": {
+      "Baseline": "1.3",
+      "Fine-Tuned": "2.0"
+    },
+    "Avg Tokens/Response": {
+      "Baseline": "61",
+      "Fine-Tuned": "101"
+    }
+  }
+}

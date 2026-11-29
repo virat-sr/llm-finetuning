@@ -39,7 +39,8 @@ print("✅ Logged in to HuggingFace")
 from unsloth import FastLanguageModel
 import torch
 
-DPO_MODEL = "hadeis/customer-support-qwen25-3b-dpo"
+VERSION = "v3"
+DPO_MODEL = f"hadeis/customer-support-qwen25-3b-dpo-{VERSION}"
 HF_USERNAME = "hadeis"
 MAX_SEQ_LENGTH = 1024
 
@@ -65,7 +66,28 @@ print(f"✅ Loaded {DPO_MODEL}")
 # Both get pushed directly to HuggingFace Hub.
 
 # %%
-GGUF_REPO = f"{HF_USERNAME}/customer-support-qwen25-3b-gguf"
+GGUF_REPO = f"{HF_USERNAME}/customer-support-qwen25-3b-gguf-{VERSION}"  # earlier repos stay untouched
+# Fixed file names so Stage 5/6 (Modelfile, setup_mac.sh, Kaggle eval) can reference them
+GGUF_NAMES = {"gguf-q8": ("Q8_0", f"customer-support-3b-{VERSION}.Q8_0.gguf"),
+              "gguf-q4km": ("Q4_K_M", f"customer-support-3b-{VERSION}.Q4_K_M.gguf")}
+
+
+def find_gguf(folder, quant):
+    """Locate the exported GGUF for `quant`.
+
+    Unsloth writes save_pretrained_gguf("X") output to `X_gguf/`, not `X/`, and when
+    /kaggle/working is low on disk it redirects to /tmp/unsloth_saves/X_gguf/ (not kept
+    as kernel output). Matching on the quant suffix skips the intermediate F16 GGUF.
+    """
+    import glob
+    for pattern in (f"{folder}/*{quant}.gguf",
+                    f"{folder}_gguf/*{quant}.gguf",
+                    f"/tmp/unsloth_saves/{folder}_gguf/*{quant}.gguf"):
+        files = glob.glob(pattern)
+        if files:
+            assert len(files) == 1, f"Expected one {quant} .gguf, found {files}"
+            return files[0]
+    return None
 
 # Export Q8_0
 print("🗜️ Exporting Q8_0...")
@@ -91,10 +113,12 @@ print("✅ Q4_K_M export done")
 # %%
 import glob
 
-for pattern in ["gguf-q8/*.gguf", "gguf-q4km/*.gguf"]:
-    for f in glob.glob(pattern):
-        size_gb = os.path.getsize(f) / (1024**3)
-        print(f"  {f}: {size_gb:.2f} GB")
+for folder, (quant, _) in GGUF_NAMES.items():
+    f = find_gguf(folder, quant)
+    if f:
+        print(f"  {f}: {os.path.getsize(f) / (1024**3):.2f} GB")
+    else:
+        print(f"  ⚠️  {quant}: not found")
 
 # %% [markdown]
 # ## Step 5: Push GGUFs to HuggingFace Hub
@@ -109,24 +133,19 @@ api = HfApi()
 # Create the repo if it doesn't exist
 api.create_repo(GGUF_REPO, exist_ok=True)
 
-# Upload Q8_0
-for f in glob.glob("gguf-q8/*.gguf"):
-    print(f"⬆️ Uploading {f}...")
-    api.upload_file(
-        path_or_fileobj=f,
-        path_in_repo=os.path.basename(f).replace("unsloth", "customer-support-3b"),
-        repo_id=GGUF_REPO,
-    )
+# Upload Q8_0 and Q4_K_M under fixed names
+for folder, (quant, name) in GGUF_NAMES.items():
+    path = find_gguf(folder, quant)
+    if path is None:
+        # Fail loudly: v2's first run skipped both uploads silently because Unsloth
+        # writes to `<folder>_gguf/` (or /tmp/unsloth_saves/) rather than `<folder>/`.
+        raise FileNotFoundError(f"No {quant} .gguf found for {folder} (see README Troubleshooting)")
+    print(f"⬆️ Uploading {path} → {name}...")
+    api.upload_file(path_or_fileobj=path, path_in_repo=name, repo_id=GGUF_REPO)
 
-# Upload Q4_K_M
-for f in glob.glob("gguf-q4km/*.gguf"):
-    print(f"⬆️ Uploading {f}...")
-    api.upload_file(
-        path_or_fileobj=f,
-        path_in_repo=os.path.basename(f).replace("unsloth", "customer-support-3b"),
-        repo_id=GGUF_REPO,
-    )
-
+repo_files = api.list_repo_files(GGUF_REPO)
+missing = [name for _, name in GGUF_NAMES.values() if name not in repo_files]
+assert not missing, f"Upload incomplete, missing on Hub: {missing}"
 print(f"✅ GGUFs uploaded to: https://huggingface.co/{GGUF_REPO}")
 
 # %% [markdown]
@@ -139,11 +158,14 @@ print(f"✅ GGUFs uploaded to: https://huggingface.co/{GGUF_REPO}")
 # %%
 FastLanguageModel.for_inference(model)
 
+# Shared v2 prompt (copy of src/formatting.py — must match training)
+CATEGORIES = ("ACCOUNT", "CANCEL", "CONTACT", "DELIVERY", "FEEDBACK", "INVOICE",
+              "ORDER", "PAYMENT", "REFUND", "SHIPPING", "SUBSCRIPTION")
 SYSTEM_PROMPT = (
-    "You are a customer support agent. For each ticket, provide:\n"
-    "1. Category (e.g., BILLING, ORDER, REFUND, ACCOUNT, DELIVERY, SUBSCRIPTION)\n"
-    "2. A helpful, professional response.\n"
-    "Be specific, actionable, and empathetic."
+    "You are a customer support agent for a SaaS platform. "
+    "Classify the ticket into exactly one category: " + ", ".join(CATEGORIES) +
+    ". Reply in this format:\nCategory: <CATEGORY>\n\n"
+    "<a helpful, professional response to the customer>"
 )
 
 test_tickets = [
@@ -187,11 +209,11 @@ for ticket in test_tickets:
 # %%
 import json
 
-q8_files = glob.glob("gguf-q8/*.gguf")
-q4_files = glob.glob("gguf-q4km/*.gguf")
+q8_file = find_gguf("gguf-q8", "Q8_0")
+q4_file = find_gguf("gguf-q4km", "Q4_K_M")
 
-q8_gb = os.path.getsize(q8_files[0]) / (1024**3) if q8_files else 0
-q4_gb = os.path.getsize(q4_files[0]) / (1024**3) if q4_files else 0
+q8_gb = os.path.getsize(q8_file) / (1024**3) if q8_file else 0
+q4_gb = os.path.getsize(q4_file) / (1024**3) if q4_file else 0
 
 metrics = {
     "stage": "Quantization",
@@ -212,6 +234,5 @@ with open("quantization_metrics.json", "w") as f:
 print("\n✅ Stage 4 complete! Quantized GGUFs on HuggingFace Hub.")
 print(f"   Repo: https://huggingface.co/{GGUF_REPO}")
 print(f"   Next: Stage 5 — Serving")
-print(f"   Download Q4_K_M locally and run:")
-print(f"   ollama create customer-support -f Modelfile")
-print(f"   ollama serve")
+print(f"   Serve Q4_K_M ({GGUF_NAMES['gguf-q4km'][1]}): ./setup_mac.sh locally,")
+print(f"   or evaluate on Kaggle with notebooks/06_evaluation_kaggle.ipynb")

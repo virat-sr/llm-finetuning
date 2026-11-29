@@ -1,0 +1,40 @@
+{
+  "stage": "Evaluation",
+  "sample_size": 100,
+  "baseline_model": "qwen2.5:3b",
+  "finetuned_model": "customer-support (hadeis/customer-support-qwen25-3b-dpo, Q8_0)",
+  "baseline_scores": {
+    "accuracy": 0.77,
+    "hallucination_rate": 0.02,
+    "avg_latency_seconds": 11.86,
+    "avg_tokens_per_response": 64.1,
+    "correct": 77,
+    "total": 100
+  },
+  "finetuned_scores": {
+    "accuracy": 0.55,
+    "hallucination_rate": 0.22,
+    "avg_latency_seconds": 8.8,
+    "avg_tokens_per_response": 102.5,
+    "correct": 55,
+    "total": 100
+  },
+  "comparison": {
+    "Classification Accuracy": {
+      "Baseline": "77.0%",
+      "Fine-Tuned": "55.0%"
+    },
+    "Hallucination Rate": {
+      "Baseline": "2.0%",
+      "Fine-Tuned": "22.0%"
+    },
+    "Avg Latency (s)": {
+      "Baseline": "11.9",
+      "Fine-Tuned": "8.8"
+    },
+    "Avg Tokens/Response": {
+      "Baseline": "64",
+      "Fine-Tuned": "102"
+    }
+  }
+}
